@@ -38,6 +38,20 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
+# The static shell pages internal/share's TestHome*/TestCompose* serve through
+# the real handlers (index.html summary, compose.html cards, the links they
+# point at, sitemap.xml). Staged into that test's runfiles as data.
+filegroup(
+    name = "site_shell_testdata",
+    srcs = glob([
+        "public/*.html",
+        "public/docs/*.html",
+        "public/llms*.txt",
+        "public/sitemap.xml",
+    ]),
+    visibility = ["//visibility:public"],
+)
+
 # Example project JSON read at runtime by internal/pflow tests (via
 # "../../examples/*.json"). Root-package-owned (no sub-BUILD).
 filegroup(
