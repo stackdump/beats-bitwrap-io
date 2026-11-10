@@ -62,6 +62,12 @@
       }
     </script>
 
+    <!-- View router: tracks / DJ / handheld. No-op unless the private /dj/ bundle is installed. -->
+    <script type="module">
+      import { initViewRouter } from '/lib/views/router.js';
+      initViewRouter().catch((e) => console.warn('view router:', e));
+    </script>
+
     <petri-note id="app">
     </petri-note>
 

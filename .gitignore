@@ -14,3 +14,6 @@ __pycache__/
 
 # macro-audio harness failure artifacts
 test-out/
+
+# private DJ engine bundle (djweb-vevr-se), installed by scripts/install-dj-bundle.sh
+/public/dj/
