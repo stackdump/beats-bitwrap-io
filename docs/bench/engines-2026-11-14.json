@@ -1,0 +1,1931 @@
+{
+  "host": "http://localhost:18097",
+  "seconds": 20,
+  "seed": 42,
+  "at": "2026-11-14T14:34:50.814Z",
+  "live": [
+    {
+      "cfg": "tone",
+      "genre": "techno",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 142,
+      "firstSoundMs": 321,
+      "mainBusyPct": 12.7,
+      "mainScriptPct": 6.9,
+      "rendererMainPct": 13.3,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 86.9,
+      "rendererTotalPct": 104.2,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 106.9,
+      "threads": {
+        "renderer/Realtime AudioW": 86,
+        "renderer/chrome": 13.3,
+        "renderer/Compositor": 2,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.5,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.6,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -28,
+      "playout": {
+        "underrunMs": 3850.5,
+        "underrunEvents": 361,
+        "underrunPct": 16.13,
+        "avgLatencyMs": 47.1
+      },
+      "heapMB": 24.4,
+      "rssMB": 571.5,
+      "pssMB": 315.6,
+      "ticks": 168,
+      "toneNotesPerSec": 15.9,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "techno",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 155,
+      "firstSoundMs": 324,
+      "mainBusyPct": 14.1,
+      "mainScriptPct": 7.6,
+      "rendererMainPct": 14.8,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 93.8,
+      "rendererTotalPct": 112.5,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 117.3,
+      "threads": {
+        "renderer/Realtime AudioW": 93,
+        "renderer/chrome": 14.8,
+        "renderer/Compositor": 2.2,
+        "browser/ThreadPoolForeg": 1.7,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.3,
+        "renderer/AudioOutputDevi": 0.7,
+        "gpu-process/VizCompositorTh": 0.5
+      },
+      "audioClockLagMs": 1524,
+      "playout": {
+        "underrunMs": 9247.4,
+        "underrunEvents": 867,
+        "underrunPct": 33.36,
+        "avgLatencyMs": 36.9
+      },
+      "heapMB": 39.2,
+      "rssMB": 637.2,
+      "pssMB": 380.5,
+      "ticks": 168,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "techno",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 223,
+      "firstSoundMs": 301,
+      "mainBusyPct": 11.3,
+      "mainScriptPct": 3.8,
+      "rendererMainPct": 12.1,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 91.6,
+      "rendererTotalPct": 108.3,
+      "gpuPct": 0.9,
+      "audioSvcPct": 2.2,
+      "chromeTotalPct": 117.8,
+      "threads": {
+        "renderer/Realtime AudioW": 90.8,
+        "renderer/chrome": 12.1,
+        "browser/ThreadPoolForeg": 5.9,
+        "renderer/Compositor": 2.6,
+        "utility:AudioService/threaded-ml": 2.1,
+        "renderer/ThreadPoolForeg": 1.6,
+        "renderer/AudioOutputDevi": 0.7,
+        "gpu-process/VizCompositorTh": 0.6
+      },
+      "audioClockLagMs": 4088,
+      "playout": {
+        "underrunMs": 14452.5,
+        "underrunEvents": 1355,
+        "underrunPct": 47.42,
+        "avgLatencyMs": 55.2
+      },
+      "heapMB": 14.1,
+      "rssMB": 637.3,
+      "pssMB": 380.3,
+      "ticks": 168,
+      "toneNotesPerSec": 16.6,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "djrust",
+      "genre": "techno",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 502,
+      "firstSoundMs": 154,
+      "mainBusyPct": 11.1,
+      "mainScriptPct": 2.1,
+      "rendererMainPct": 12.2,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 13.1,
+      "rendererTotalPct": 31.4,
+      "gpuPct": 1.5,
+      "audioSvcPct": 5.3,
+      "chromeTotalPct": 38.5,
+      "threads": {
+        "renderer/chrome": 12.2,
+        "renderer/Realtime AudioW": 10.2,
+        "utility:AudioService/threaded-ml": 5,
+        "renderer/Compositor": 3.7,
+        "renderer/AudioOutputDevi": 2.9,
+        "renderer/ThreadPoolForeg": 1.8,
+        "gpu-process/VizCompositorTh": 1,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": -38,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 37.7
+      },
+      "heapMB": 9.4,
+      "rssMB": 629.8,
+      "pssMB": 372.9,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone",
+      "genre": "ambient",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 163,
+      "firstSoundMs": 324,
+      "mainBusyPct": 16.4,
+      "mainScriptPct": 8.9,
+      "rendererMainPct": 17.1,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 96.4,
+      "rendererTotalPct": 118.5,
+      "gpuPct": 0.9,
+      "audioSvcPct": 2.1,
+      "chromeTotalPct": 121.9,
+      "threads": {
+        "renderer/Realtime AudioW": 95.6,
+        "renderer/chrome": 17.1,
+        "renderer/Compositor": 2.6,
+        "renderer/ThreadPoolForeg": 2.1,
+        "utility:AudioService/threaded-ml": 1.9,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.6,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 5442,
+      "playout": {
+        "underrunMs": 17438.9,
+        "underrunEvents": 1635,
+        "underrunPct": 54.33,
+        "avgLatencyMs": 45
+      },
+      "heapMB": 31.4,
+      "rssMB": 620.9,
+      "pssMB": 363.8,
+      "ticks": 168,
+      "toneNotesPerSec": 16.3,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "ambient",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 537,
+      "firstSoundMs": 374,
+      "mainBusyPct": 24.3,
+      "mainScriptPct": 17.1,
+      "rendererMainPct": 24.9,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 94.4,
+      "rendererTotalPct": 124.3,
+      "gpuPct": 0.9,
+      "audioSvcPct": 2.3,
+      "chromeTotalPct": 127.9,
+      "threads": {
+        "renderer/Realtime AudioW": 93.7,
+        "renderer/chrome": 24.9,
+        "renderer/Compositor": 2.6,
+        "utility:AudioService/threaded-ml": 2.1,
+        "renderer/ThreadPoolForeg": 1.8,
+        "renderer/AudioOutputDevi": 0.7,
+        "gpu-process/VizCompositorTh": 0.6,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": 7187,
+      "playout": {
+        "underrunMs": 19380.2,
+        "underrunEvents": 1817,
+        "underrunPct": 59.98,
+        "avgLatencyMs": 50
+      },
+      "heapMB": 18,
+      "rssMB": 629.6,
+      "pssMB": 372.4,
+      "ticks": 168,
+      "toneNotesPerSec": 15.9,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "ambient",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 504,
+      "firstSoundMs": 414,
+      "mainBusyPct": 12.1,
+      "mainScriptPct": 3.5,
+      "rendererMainPct": 12.9,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 85.8,
+      "rendererTotalPct": 104,
+      "gpuPct": 0.9,
+      "audioSvcPct": 2.4,
+      "chromeTotalPct": 107.9,
+      "threads": {
+        "renderer/Realtime AudioW": 85.1,
+        "renderer/chrome": 12.9,
+        "renderer/Compositor": 2.8,
+        "utility:AudioService/threaded-ml": 2.2,
+        "renderer/ThreadPoolForeg": 1.9,
+        "gpu-process/VizCompositorTh": 0.7,
+        "renderer/AudioOutputDevi": 0.6,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": 9444,
+      "playout": {
+        "underrunMs": 19188.2,
+        "underrunEvents": 1799,
+        "underrunPct": 64.42,
+        "avgLatencyMs": 50.9
+      },
+      "heapMB": 24.5,
+      "rssMB": 640.1,
+      "pssMB": 383.5,
+      "ticks": 168,
+      "toneNotesPerSec": 15.9,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "djrust",
+      "genre": "ambient",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 274,
+      "firstSoundMs": 174,
+      "mainBusyPct": 11.1,
+      "mainScriptPct": 2.1,
+      "rendererMainPct": 12.1,
+      "rendererWorkerPct": 0.5,
+      "rendererAudioPct": 12.8,
+      "rendererTotalPct": 31.2,
+      "gpuPct": 1.3,
+      "audioSvcPct": 5.1,
+      "chromeTotalPct": 38,
+      "threads": {
+        "renderer/chrome": 12.1,
+        "renderer/Realtime AudioW": 9.8,
+        "utility:AudioService/threaded-ml": 4.8,
+        "renderer/Compositor": 3.5,
+        "renderer/AudioOutputDevi": 3,
+        "renderer/ThreadPoolForeg": 2.1,
+        "gpu-process/VizCompositorTh": 0.9,
+        "renderer/DedicatedWorker": 0.5
+      },
+      "audioClockLagMs": -59,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 42
+      },
+      "heapMB": 32.4,
+      "rssMB": 613.4,
+      "pssMB": 357,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone",
+      "genre": "dnb",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 166,
+      "firstSoundMs": 324,
+      "mainBusyPct": 13.8,
+      "mainScriptPct": 7.4,
+      "rendererMainPct": 14.5,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 94.3,
+      "rendererTotalPct": 112.9,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 115.7,
+      "threads": {
+        "renderer/Realtime AudioW": 93.5,
+        "renderer/chrome": 14.5,
+        "renderer/Compositor": 2.2,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.4,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 1023,
+      "playout": {
+        "underrunMs": 10058,
+        "underrunEvents": 943,
+        "underrunPct": 34.59,
+        "avgLatencyMs": 43.6
+      },
+      "heapMB": 40.4,
+      "rssMB": 632.8,
+      "pssMB": 376.2,
+      "ticks": 168,
+      "toneNotesPerSec": 15.8,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "dnb",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 275,
+      "firstSoundMs": 346,
+      "mainBusyPct": 13.6,
+      "mainScriptPct": 7.4,
+      "rendererMainPct": 14.2,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 95.5,
+      "rendererTotalPct": 113.8,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 116.5,
+      "threads": {
+        "renderer/Realtime AudioW": 94.7,
+        "renderer/chrome": 14.2,
+        "renderer/Compositor": 2.2,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.5,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 710,
+      "playout": {
+        "underrunMs": 13855.2,
+        "underrunEvents": 1299,
+        "underrunPct": 41.75,
+        "avgLatencyMs": 47.8
+      },
+      "heapMB": 34.4,
+      "rssMB": 636.2,
+      "pssMB": 379.5,
+      "ticks": 168,
+      "toneNotesPerSec": 16,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "dnb",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 210,
+      "firstSoundMs": 304,
+      "mainBusyPct": 8.2,
+      "mainScriptPct": 2.7,
+      "rendererMainPct": 8.8,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 79.7,
+      "rendererTotalPct": 92.3,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 95.1,
+      "threads": {
+        "renderer/Realtime AudioW": 78.7,
+        "renderer/chrome": 8.8,
+        "renderer/Compositor": 2.1,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.3,
+        "renderer/AudioOutputDevi": 1,
+        "gpu-process/VizCompositorTh": 0.6,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -35,
+      "playout": {
+        "underrunMs": 1333.2,
+        "underrunEvents": 125,
+        "underrunPct": 6.24,
+        "avgLatencyMs": 47.1
+      },
+      "heapMB": 39.1,
+      "rssMB": 635.8,
+      "pssMB": 379.2,
+      "ticks": 168,
+      "toneNotesPerSec": 16,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "djrust",
+      "genre": "dnb",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 160,
+      "firstSoundMs": 135,
+      "mainBusyPct": 9.6,
+      "mainScriptPct": 1.7,
+      "rendererMainPct": 10.3,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 9.9,
+      "rendererTotalPct": 25,
+      "gpuPct": 1,
+      "audioSvcPct": 3.5,
+      "chromeTotalPct": 29.8,
+      "threads": {
+        "renderer/chrome": 10.3,
+        "renderer/Realtime AudioW": 8,
+        "utility:AudioService/threaded-ml": 3.3,
+        "renderer/Compositor": 2.9,
+        "renderer/AudioOutputDevi": 1.9,
+        "renderer/ThreadPoolForeg": 1.3,
+        "gpu-process/VizCompositorTh": 0.7,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": -43,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 39.3
+      },
+      "heapMB": 11.3,
+      "rssMB": 589.3,
+      "pssMB": 359.8,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone",
+      "genre": "speedcore",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 145,
+      "firstSoundMs": 324,
+      "mainBusyPct": 14.1,
+      "mainScriptPct": 7.9,
+      "rendererMainPct": 14.6,
+      "rendererWorkerPct": 0.2,
+      "rendererAudioPct": 94.4,
+      "rendererTotalPct": 113.1,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 116,
+      "threads": {
+        "renderer/Realtime AudioW": 93.6,
+        "renderer/chrome": 14.6,
+        "renderer/Compositor": 2.1,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.7,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.2
+      },
+      "audioClockLagMs": 31,
+      "playout": {
+        "underrunMs": 7839.6,
+        "underrunEvents": 735,
+        "underrunPct": 28.2,
+        "avgLatencyMs": 48.2
+      },
+      "heapMB": 19.3,
+      "rssMB": 582.2,
+      "pssMB": 323.3,
+      "ticks": 168,
+      "toneNotesPerSec": 16.3,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "speedcore",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 181,
+      "firstSoundMs": 321,
+      "mainBusyPct": 14.7,
+      "mainScriptPct": 8,
+      "rendererMainPct": 15.3,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 94.8,
+      "rendererTotalPct": 114.3,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 117.2,
+      "threads": {
+        "renderer/Realtime AudioW": 94,
+        "renderer/chrome": 15.3,
+        "renderer/Compositor": 2.2,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.4,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 275,
+      "playout": {
+        "underrunMs": 11679.3,
+        "underrunEvents": 1095,
+        "underrunPct": 37.18,
+        "avgLatencyMs": 44.5
+      },
+      "heapMB": 23.2,
+      "rssMB": 605,
+      "pssMB": 346,
+      "ticks": 168,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "speedcore",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 167,
+      "firstSoundMs": 301,
+      "mainBusyPct": 8.7,
+      "mainScriptPct": 2.9,
+      "rendererMainPct": 9.2,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 82.7,
+      "rendererTotalPct": 95.7,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 98.4,
+      "threads": {
+        "renderer/Realtime AudioW": 81.8,
+        "renderer/chrome": 9.2,
+        "renderer/Compositor": 2,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.3,
+        "renderer/AudioOutputDevi": 0.9,
+        "gpu-process/VizCompositorTh": 0.6,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -125,
+      "playout": {
+        "underrunMs": 2207.9,
+        "underrunEvents": 207,
+        "underrunPct": 9.88,
+        "avgLatencyMs": 42.1
+      },
+      "heapMB": 31.8,
+      "rssMB": 607.6,
+      "pssMB": 377.9,
+      "ticks": 168,
+      "toneNotesPerSec": 16,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "djrust",
+      "genre": "speedcore",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 164,
+      "firstSoundMs": 139,
+      "mainBusyPct": 11.5,
+      "mainScriptPct": 2,
+      "rendererMainPct": 12.7,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 11.8,
+      "rendererTotalPct": 30.1,
+      "gpuPct": 1.2,
+      "audioSvcPct": 4.5,
+      "chromeTotalPct": 36.3,
+      "threads": {
+        "renderer/chrome": 12.7,
+        "renderer/Realtime AudioW": 9.3,
+        "utility:AudioService/threaded-ml": 4.3,
+        "renderer/Compositor": 3.4,
+        "renderer/AudioOutputDevi": 2.5,
+        "renderer/ThreadPoolForeg": 1.6,
+        "gpu-process/VizCompositorTh": 0.8,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": -48,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 36.2
+      },
+      "heapMB": 8.2,
+      "rssMB": 596.2,
+      "pssMB": 339.8,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone",
+      "genre": "jazz",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 169,
+      "firstSoundMs": 389,
+      "mainBusyPct": 15.8,
+      "mainScriptPct": 8.8,
+      "rendererMainPct": 16.4,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 100.4,
+      "rendererTotalPct": 121,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 123.6,
+      "threads": {
+        "renderer/Realtime AudioW": 99.6,
+        "renderer/chrome": 16.4,
+        "renderer/Compositor": 2.3,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.4,
+        "renderer/AudioOutputDevi": 0.7,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 1049,
+      "playout": {
+        "underrunMs": 19732.1,
+        "underrunEvents": 1850,
+        "underrunPct": 51.28,
+        "avgLatencyMs": 46
+      },
+      "heapMB": 39.8,
+      "rssMB": 604.2,
+      "pssMB": 374.5,
+      "ticks": 168,
+      "toneNotesPerSec": 16,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "jazz",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 230,
+      "firstSoundMs": 324,
+      "mainBusyPct": 14.7,
+      "mainScriptPct": 8.7,
+      "rendererMainPct": 15.3,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 98.5,
+      "rendererTotalPct": 117.9,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 120.6,
+      "threads": {
+        "renderer/Realtime AudioW": 97.6,
+        "renderer/chrome": 15.3,
+        "renderer/Compositor": 2.1,
+        "renderer/ThreadPoolForeg": 1.7,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -111,
+      "playout": {
+        "underrunMs": 11615.4,
+        "underrunEvents": 1089,
+        "underrunPct": 36.55,
+        "avgLatencyMs": 46
+      },
+      "heapMB": 27.1,
+      "rssMB": 514.2,
+      "pssMB": 284.6,
+      "ticks": 168,
+      "toneNotesPerSec": 16.2,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "jazz",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 176,
+      "firstSoundMs": 299,
+      "mainBusyPct": 8.5,
+      "mainScriptPct": 2.7,
+      "rendererMainPct": 9,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 78.3,
+      "rendererTotalPct": 91.1,
+      "gpuPct": 0.6,
+      "audioSvcPct": 1.6,
+      "chromeTotalPct": 93.6,
+      "threads": {
+        "renderer/Realtime AudioW": 77.3,
+        "renderer/chrome": 9,
+        "renderer/Compositor": 2.1,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.2,
+        "renderer/AudioOutputDevi": 0.9,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": -110,
+      "playout": {
+        "underrunMs": 1663.8,
+        "underrunEvents": 156,
+        "underrunPct": 7.65,
+        "avgLatencyMs": 49.6
+      },
+      "heapMB": 32.5,
+      "rssMB": 578.3,
+      "pssMB": 348.6,
+      "ticks": 168,
+      "toneNotesPerSec": 16,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "djrust",
+      "genre": "jazz",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 172,
+      "firstSoundMs": 109,
+      "mainBusyPct": 10.5,
+      "mainScriptPct": 1.9,
+      "rendererMainPct": 11.6,
+      "rendererWorkerPct": 0.5,
+      "rendererAudioPct": 12.5,
+      "rendererTotalPct": 30.3,
+      "gpuPct": 1.2,
+      "audioSvcPct": 5.1,
+      "chromeTotalPct": 37,
+      "threads": {
+        "renderer/chrome": 11.6,
+        "renderer/Realtime AudioW": 9.6,
+        "utility:AudioService/threaded-ml": 4.8,
+        "renderer/Compositor": 3.3,
+        "renderer/AudioOutputDevi": 2.9,
+        "renderer/ThreadPoolForeg": 2,
+        "gpu-process/VizCompositorTh": 0.8,
+        "renderer/DedicatedWorker": 0.5
+      },
+      "audioClockLagMs": -33,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 36.4
+      },
+      "heapMB": 32.2,
+      "rssMB": 562,
+      "pssMB": 332.4,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 0
+    },
+    {
+      "cfg": "tone",
+      "genre": "techno",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 163,
+      "firstSoundMs": 349,
+      "mainBusyPct": 15,
+      "mainScriptPct": 8.8,
+      "rendererMainPct": 15.7,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 93.4,
+      "rendererTotalPct": 113.3,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 116,
+      "threads": {
+        "renderer/Realtime AudioW": 92.6,
+        "renderer/chrome": 15.7,
+        "renderer/Compositor": 2.2,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.5,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 1468,
+      "playout": {
+        "underrunMs": 9834,
+        "underrunEvents": 922,
+        "underrunPct": 34.63,
+        "avgLatencyMs": 44.8
+      },
+      "heapMB": 16.6,
+      "rssMB": 587.2,
+      "pssMB": 357.4,
+      "ticks": 168,
+      "toneNotesPerSec": 16,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "techno",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 215,
+      "firstSoundMs": 321,
+      "mainBusyPct": 13.6,
+      "mainScriptPct": 7.5,
+      "rendererMainPct": 14.2,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 98.4,
+      "rendererTotalPct": 116.8,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 119.5,
+      "threads": {
+        "renderer/Realtime AudioW": 97.7,
+        "renderer/chrome": 14.2,
+        "renderer/Compositor": 2.1,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.6,
+        "renderer/AudioOutputDevi": 0.7,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 90,
+      "playout": {
+        "underrunMs": 13545.8,
+        "underrunEvents": 1270,
+        "underrunPct": 40.63,
+        "avgLatencyMs": 45.2
+      },
+      "heapMB": 28,
+      "rssMB": 515.4,
+      "pssMB": 285.6,
+      "ticks": 168,
+      "toneNotesPerSec": 15.6,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "techno",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 157,
+      "firstSoundMs": 301,
+      "mainBusyPct": 8.3,
+      "mainScriptPct": 2.6,
+      "rendererMainPct": 8.9,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 72,
+      "rendererTotalPct": 84.4,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 87.2,
+      "threads": {
+        "renderer/Realtime AudioW": 71.1,
+        "renderer/chrome": 8.9,
+        "renderer/Compositor": 2,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.1,
+        "renderer/AudioOutputDevi": 0.9,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -33,
+      "playout": {
+        "underrunMs": 96,
+        "underrunEvents": 9,
+        "underrunPct": 0.48,
+        "avgLatencyMs": 46
+      },
+      "heapMB": 41.1,
+      "rssMB": 616.2,
+      "pssMB": 386.4,
+      "ticks": 168,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "djrust",
+      "genre": "techno",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 155,
+      "firstSoundMs": 74,
+      "mainBusyPct": 11.7,
+      "mainScriptPct": 2.2,
+      "rendererMainPct": 12.9,
+      "rendererWorkerPct": 0.5,
+      "rendererAudioPct": 12.7,
+      "rendererTotalPct": 31.3,
+      "gpuPct": 1.3,
+      "audioSvcPct": 4.9,
+      "chromeTotalPct": 37.9,
+      "threads": {
+        "renderer/chrome": 12.9,
+        "renderer/Realtime AudioW": 9.8,
+        "utility:AudioService/threaded-ml": 4.6,
+        "renderer/Compositor": 3.6,
+        "renderer/AudioOutputDevi": 2.8,
+        "renderer/ThreadPoolForeg": 1.5,
+        "gpu-process/VizCompositorTh": 0.9,
+        "renderer/DedicatedWorker": 0.5
+      },
+      "audioClockLagMs": -52,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 42
+      },
+      "heapMB": 27.4,
+      "rssMB": 698.9,
+      "pssMB": 469.3,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone",
+      "genre": "ambient",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 184,
+      "firstSoundMs": 319,
+      "mainBusyPct": 17.1,
+      "mainScriptPct": 10.5,
+      "rendererMainPct": 17.7,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 88.5,
+      "rendererTotalPct": 110.9,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.9,
+      "chromeTotalPct": 113.9,
+      "threads": {
+        "renderer/Realtime AudioW": 87.7,
+        "renderer/chrome": 17.7,
+        "renderer/Compositor": 2.2,
+        "renderer/ThreadPoolForeg": 2,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.6,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": 2579,
+      "playout": {
+        "underrunMs": 8095.5,
+        "underrunEvents": 759,
+        "underrunPct": 31.66,
+        "avgLatencyMs": 40.7
+      },
+      "heapMB": 16.5,
+      "rssMB": 626.4,
+      "pssMB": 396.6,
+      "ticks": 168,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "ambient",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 317,
+      "firstSoundMs": 329,
+      "mainBusyPct": 14.5,
+      "mainScriptPct": 8.4,
+      "rendererMainPct": 15.1,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 97.6,
+      "rendererTotalPct": 116.8,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 119.7,
+      "threads": {
+        "renderer/Realtime AudioW": 96.9,
+        "renderer/chrome": 15.1,
+        "renderer/Compositor": 2.2,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.4,
+        "renderer/AudioOutputDevi": 0.7,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 503,
+      "playout": {
+        "underrunMs": 16436.3,
+        "underrunEvents": 1541,
+        "underrunPct": 45.79,
+        "avgLatencyMs": 53.2
+      },
+      "heapMB": 16.4,
+      "rssMB": 648.1,
+      "pssMB": 418.3,
+      "ticks": 168,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "ambient",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 180,
+      "firstSoundMs": 299,
+      "mainBusyPct": 8.4,
+      "mainScriptPct": 2.6,
+      "rendererMainPct": 9.1,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 73.6,
+      "rendererTotalPct": 87,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 89.6,
+      "threads": {
+        "renderer/Realtime AudioW": 72.6,
+        "renderer/chrome": 9.1,
+        "renderer/Compositor": 2.1,
+        "renderer/ThreadPoolForeg": 1.8,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/AudioOutputDevi": 1,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -25,
+      "playout": {
+        "underrunMs": 981.3,
+        "underrunEvents": 92,
+        "underrunPct": 4.67,
+        "avgLatencyMs": 45.7
+      },
+      "heapMB": 15.2,
+      "rssMB": 619.1,
+      "pssMB": 389.4,
+      "ticks": 168,
+      "toneNotesPerSec": 16.2,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "djrust",
+      "genre": "ambient",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 152,
+      "firstSoundMs": 84,
+      "mainBusyPct": 10.2,
+      "mainScriptPct": 1.8,
+      "rendererMainPct": 11.2,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 10.8,
+      "rendererTotalPct": 27.3,
+      "gpuPct": 1.2,
+      "audioSvcPct": 4.2,
+      "chromeTotalPct": 33,
+      "threads": {
+        "renderer/chrome": 11.2,
+        "renderer/Realtime AudioW": 8.4,
+        "utility:AudioService/threaded-ml": 4,
+        "renderer/Compositor": 3.1,
+        "renderer/AudioOutputDevi": 2.4,
+        "renderer/ThreadPoolForeg": 1.6,
+        "gpu-process/VizCompositorTh": 0.8,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -40,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 41.8
+      },
+      "heapMB": 9.5,
+      "rssMB": 631.1,
+      "pssMB": 401.5,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone",
+      "genre": "dnb",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 155,
+      "firstSoundMs": 319,
+      "mainBusyPct": 14.9,
+      "mainScriptPct": 9,
+      "rendererMainPct": 15.5,
+      "rendererWorkerPct": 0.2,
+      "rendererAudioPct": 85.5,
+      "rendererTotalPct": 105.1,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 107.8,
+      "threads": {
+        "renderer/Realtime AudioW": 84.7,
+        "renderer/chrome": 15.5,
+        "renderer/Compositor": 2.1,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.6,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.2
+      },
+      "audioClockLagMs": -19,
+      "playout": {
+        "underrunMs": 2538.5,
+        "underrunEvents": 238,
+        "underrunPct": 11.27,
+        "avgLatencyMs": 46.1
+      },
+      "heapMB": 22.8,
+      "rssMB": 644.4,
+      "pssMB": 414.6,
+      "ticks": 168,
+      "toneNotesPerSec": 15.8,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "dnb",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 195,
+      "firstSoundMs": 329,
+      "mainBusyPct": 14.5,
+      "mainScriptPct": 8.1,
+      "rendererMainPct": 15.1,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 95.7,
+      "rendererTotalPct": 114.9,
+      "gpuPct": 0.6,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 117.6,
+      "threads": {
+        "renderer/Realtime AudioW": 94.8,
+        "renderer/chrome": 15.1,
+        "renderer/Compositor": 2.2,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.5,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 22,
+      "playout": {
+        "underrunMs": 6463.6,
+        "underrunEvents": 606,
+        "underrunPct": 24.47,
+        "avgLatencyMs": 40.7
+      },
+      "heapMB": 50.2,
+      "rssMB": 695.4,
+      "pssMB": 465.6,
+      "ticks": 168,
+      "toneNotesPerSec": 16.4,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "dnb",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 157,
+      "firstSoundMs": 299,
+      "mainBusyPct": 9.1,
+      "mainScriptPct": 3,
+      "rendererMainPct": 9.7,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 79.7,
+      "rendererTotalPct": 93.2,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 96,
+      "threads": {
+        "renderer/Realtime AudioW": 78.7,
+        "renderer/chrome": 9.7,
+        "renderer/Compositor": 2.1,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/ThreadPoolForeg": 1.3,
+        "renderer/AudioOutputDevi": 0.9,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -732,
+      "playout": {
+        "underrunMs": 3274.5,
+        "underrunEvents": 307,
+        "underrunPct": 13.73,
+        "avgLatencyMs": 46
+      },
+      "heapMB": 51.3,
+      "rssMB": 766.4,
+      "pssMB": 536.6,
+      "ticks": 168,
+      "toneNotesPerSec": 16.3,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "djrust",
+      "genre": "dnb",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 216,
+      "firstSoundMs": 71,
+      "mainBusyPct": 11.9,
+      "mainScriptPct": 2.3,
+      "rendererMainPct": 13,
+      "rendererWorkerPct": 0.6,
+      "rendererAudioPct": 13.6,
+      "rendererTotalPct": 33,
+      "gpuPct": 1.4,
+      "audioSvcPct": 5.3,
+      "chromeTotalPct": 40.3,
+      "threads": {
+        "renderer/chrome": 13,
+        "renderer/Realtime AudioW": 10.5,
+        "utility:AudioService/threaded-ml": 5,
+        "renderer/Compositor": 3.7,
+        "renderer/AudioOutputDevi": 3.1,
+        "renderer/ThreadPoolForeg": 2,
+        "gpu-process/VizCompositorTh": 1,
+        "renderer/DedicatedWorker": 0.6
+      },
+      "audioClockLagMs": -40,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 38.1
+      },
+      "heapMB": 30.4,
+      "rssMB": 627.4,
+      "pssMB": 397.8,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone",
+      "genre": "speedcore",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 167,
+      "firstSoundMs": 324,
+      "mainBusyPct": 16.8,
+      "mainScriptPct": 10.7,
+      "rendererMainPct": 17.5,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 95,
+      "rendererTotalPct": 117,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 119.8,
+      "threads": {
+        "renderer/Realtime AudioW": 94.1,
+        "renderer/chrome": 17.5,
+        "renderer/Compositor": 2.2,
+        "renderer/ThreadPoolForeg": 1.9,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 152,
+      "playout": {
+        "underrunMs": 9727.3,
+        "underrunEvents": 912,
+        "underrunPct": 32.95,
+        "avgLatencyMs": 44.7
+      },
+      "heapMB": 39.4,
+      "rssMB": 640,
+      "pssMB": 410.2,
+      "ticks": 168,
+      "toneNotesPerSec": 16.4,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "speedcore",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 159,
+      "firstSoundMs": 334,
+      "mainBusyPct": 14.5,
+      "mainScriptPct": 7.9,
+      "rendererMainPct": 15.1,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 97.8,
+      "rendererTotalPct": 117.3,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.6,
+      "chromeTotalPct": 120,
+      "threads": {
+        "renderer/Realtime AudioW": 97,
+        "renderer/chrome": 15.1,
+        "renderer/Compositor": 2.2,
+        "renderer/ThreadPoolForeg": 1.8,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 428,
+      "playout": {
+        "underrunMs": 12042,
+        "underrunEvents": 1129,
+        "underrunPct": 38.1,
+        "avgLatencyMs": 45.1
+      },
+      "heapMB": 36.6,
+      "rssMB": 628.7,
+      "pssMB": 399,
+      "ticks": 168,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "speedcore",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 169,
+      "firstSoundMs": 304,
+      "mainBusyPct": 8.7,
+      "mainScriptPct": 2.9,
+      "rendererMainPct": 9.2,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 78.8,
+      "rendererTotalPct": 91.9,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 94.7,
+      "threads": {
+        "renderer/Realtime AudioW": 77.9,
+        "renderer/chrome": 9.2,
+        "renderer/Compositor": 2.1,
+        "utility:AudioService/threaded-ml": 1.7,
+        "renderer/ThreadPoolForeg": 1.3,
+        "renderer/AudioOutputDevi": 0.9,
+        "gpu-process/VizCompositorTh": 0.6,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 609,
+      "playout": {
+        "underrunMs": 2090.6,
+        "underrunEvents": 196,
+        "underrunPct": 9.64,
+        "avgLatencyMs": 42.6
+      },
+      "heapMB": 30.9,
+      "rssMB": 647.1,
+      "pssMB": 417.3,
+      "ticks": 174,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "djrust",
+      "genre": "speedcore",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 720,
+      "firstSoundMs": 528,
+      "mainBusyPct": 10.7,
+      "mainScriptPct": 2,
+      "rendererMainPct": 11.6,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 11.9,
+      "rendererTotalPct": 29.4,
+      "gpuPct": 1.3,
+      "audioSvcPct": 4.7,
+      "chromeTotalPct": 35.7,
+      "threads": {
+        "renderer/chrome": 11.6,
+        "renderer/Realtime AudioW": 9.2,
+        "utility:AudioService/threaded-ml": 4.4,
+        "renderer/Compositor": 3.4,
+        "renderer/AudioOutputDevi": 2.7,
+        "renderer/ThreadPoolForeg": 1.7,
+        "gpu-process/VizCompositorTh": 0.9,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": -33,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 36.4
+      },
+      "heapMB": 7.9,
+      "rssMB": 637,
+      "pssMB": 407.5,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone",
+      "genre": "jazz",
+      "engine": "tone",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 185,
+      "firstSoundMs": 319,
+      "mainBusyPct": 16.4,
+      "mainScriptPct": 10.4,
+      "rendererMainPct": 17,
+      "rendererWorkerPct": 0.2,
+      "rendererAudioPct": 93.2,
+      "rendererTotalPct": 114.6,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.7,
+      "chromeTotalPct": 117.3,
+      "threads": {
+        "renderer/Realtime AudioW": 92.4,
+        "renderer/chrome": 17,
+        "renderer/Compositor": 2.1,
+        "renderer/ThreadPoolForeg": 1.9,
+        "utility:AudioService/threaded-ml": 1.6,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.2
+      },
+      "audioClockLagMs": -16,
+      "playout": {
+        "underrunMs": 5055.7,
+        "underrunEvents": 474,
+        "underrunPct": 20.19,
+        "avgLatencyMs": 36.1
+      },
+      "heapMB": 15.3,
+      "rssMB": 626.4,
+      "pssMB": 396.6,
+      "ticks": 168,
+      "toneNotesPerSec": 16.5,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-bypass",
+      "genre": "jazz",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 154,
+      "firstSoundMs": 324,
+      "mainBusyPct": 17,
+      "mainScriptPct": 10.6,
+      "rendererMainPct": 17.6,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 92,
+      "rendererTotalPct": 113.9,
+      "gpuPct": 0.7,
+      "audioSvcPct": 1.8,
+      "chromeTotalPct": 116.8,
+      "threads": {
+        "renderer/Realtime AudioW": 91.2,
+        "renderer/chrome": 17.6,
+        "renderer/Compositor": 2.2,
+        "utility:AudioService/threaded-ml": 1.8,
+        "renderer/ThreadPoolForeg": 1.6,
+        "renderer/AudioOutputDevi": 0.8,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": 2495,
+      "playout": {
+        "underrunMs": 11135.3,
+        "underrunEvents": 1044,
+        "underrunPct": 38.99,
+        "avgLatencyMs": 47.3
+      },
+      "heapMB": 23.4,
+      "rssMB": 647.8,
+      "pssMB": 418,
+      "ticks": 168,
+      "toneNotesPerSec": 16.1,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "tone-dry",
+      "genre": "jazz",
+      "engine": "tone",
+      "err": null,
+      "bypassed": true,
+      "loadToReadyMs": 159,
+      "firstSoundMs": 304,
+      "mainBusyPct": 8.5,
+      "mainScriptPct": 2.8,
+      "rendererMainPct": 9.1,
+      "rendererWorkerPct": 0.3,
+      "rendererAudioPct": 86.2,
+      "rendererTotalPct": 99.3,
+      "gpuPct": 0.8,
+      "audioSvcPct": 1.6,
+      "chromeTotalPct": 102,
+      "threads": {
+        "renderer/Realtime AudioW": 85.3,
+        "renderer/chrome": 9.1,
+        "renderer/Compositor": 2,
+        "renderer/ThreadPoolForeg": 1.6,
+        "utility:AudioService/threaded-ml": 1.5,
+        "renderer/AudioOutputDevi": 0.9,
+        "gpu-process/VizCompositorTh": 0.5,
+        "renderer/DedicatedWorker": 0.3
+      },
+      "audioClockLagMs": -22,
+      "playout": {
+        "underrunMs": 2655.9,
+        "underrunEvents": 249,
+        "underrunPct": 11.71,
+        "avgLatencyMs": 38.6
+      },
+      "heapMB": 37.2,
+      "rssMB": 625.8,
+      "pssMB": 396,
+      "ticks": 168,
+      "toneNotesPerSec": 15.9,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    },
+    {
+      "cfg": "djrust",
+      "genre": "jazz",
+      "engine": "djrust",
+      "err": null,
+      "bypassed": false,
+      "loadToReadyMs": 162,
+      "firstSoundMs": 118,
+      "mainBusyPct": 10.7,
+      "mainScriptPct": 1.9,
+      "rendererMainPct": 11.7,
+      "rendererWorkerPct": 0.4,
+      "rendererAudioPct": 11.8,
+      "rendererTotalPct": 29.1,
+      "gpuPct": 1.2,
+      "audioSvcPct": 4.5,
+      "chromeTotalPct": 35.1,
+      "threads": {
+        "renderer/chrome": 11.7,
+        "renderer/Realtime AudioW": 9.2,
+        "utility:AudioService/threaded-ml": 4.3,
+        "renderer/Compositor": 3.4,
+        "renderer/AudioOutputDevi": 2.6,
+        "renderer/ThreadPoolForeg": 1.5,
+        "gpu-process/VizCompositorTh": 0.8,
+        "renderer/DedicatedWorker": 0.4
+      },
+      "audioClockLagMs": -48,
+      "playout": {
+        "underrunMs": 0,
+        "underrunEvents": 0,
+        "underrunPct": 0,
+        "avgLatencyMs": 35.6
+      },
+      "heapMB": 12.5,
+      "rssMB": 648.5,
+      "pssMB": 418.9,
+      "ticks": 168,
+      "toneNotesPerSec": 0,
+      "errors": [
+        "MIDI input access denied: NotAllowedError: Permission to use Web MIDI API was not granted."
+      ],
+      "rep": 1
+    }
+  ],
+  "offline": [
+    {
+      "genre": "techno",
+      "seconds": 20,
+      "notesPerSec": 17.1,
+      "nets": 10,
+      "channels": 10,
+      "toneFull": {
+        "ms": 13750,
+        "x": 1.5,
+        "peak": 3.905
+      },
+      "toneDry": {
+        "ms": 10391,
+        "x": 1.9,
+        "peak": 4.423
+      },
+      "djrust": {
+        "ms": 521,
+        "x": 38.4,
+        "peak": 0.8
+      },
+      "djrustDsp": {
+        "ms": 383,
+        "x": 52.2,
+        "peak": null
+      },
+      "waveDsp": {
+        "ms": 407,
+        "x": 49.1,
+        "peak": null
+      }
+    },
+    {
+      "genre": "ambient",
+      "seconds": 20,
+      "notesPerSec": 5.5,
+      "nets": 10,
+      "channels": 10,
+      "toneFull": {
+        "ms": 10437,
+        "x": 1.9,
+        "peak": 2.947
+      },
+      "toneDry": {
+        "ms": 6975,
+        "x": 2.9,
+        "peak": 2.762
+      },
+      "djrust": {
+        "ms": 546,
+        "x": 36.7,
+        "peak": 0.732
+      },
+      "djrustDsp": {
+        "ms": 441,
+        "x": 45.4,
+        "peak": null
+      },
+      "waveDsp": {
+        "ms": 453,
+        "x": 44.2,
+        "peak": null
+      }
+    },
+    {
+      "genre": "dnb",
+      "seconds": 20,
+      "notesPerSec": 26.4,
+      "nets": 10,
+      "channels": 10,
+      "toneFull": {
+        "ms": 16874,
+        "x": 1.2,
+        "peak": 3.698
+      },
+      "toneDry": {
+        "ms": 11415,
+        "x": 1.8,
+        "peak": 3.509
+      },
+      "djrust": {
+        "ms": 457,
+        "x": 43.8,
+        "peak": 0.767
+      },
+      "djrustDsp": {
+        "ms": 343,
+        "x": 58.3,
+        "peak": null
+      },
+      "waveDsp": {
+        "ms": 416,
+        "x": 48.1,
+        "peak": null
+      }
+    },
+    {
+      "genre": "speedcore",
+      "seconds": 20,
+      "notesPerSec": 39.5,
+      "nets": 10,
+      "channels": 10,
+      "toneFull": {
+        "ms": 16329,
+        "x": 1.2,
+        "peak": 3.481
+      },
+      "toneDry": {
+        "ms": 12444,
+        "x": 1.6,
+        "peak": 4.169
+      },
+      "djrust": {
+        "ms": 484,
+        "x": 41.3,
+        "peak": 0.867
+      },
+      "djrustDsp": {
+        "ms": 360,
+        "x": 55.6,
+        "peak": null
+      },
+      "waveDsp": {
+        "ms": 383,
+        "x": 52.2,
+        "peak": null
+      }
+    },
+    {
+      "genre": "jazz",
+      "seconds": 20,
+      "notesPerSec": 15.8,
+      "nets": 10,
+      "channels": 10,
+      "toneFull": {
+        "ms": 15878,
+        "x": 1.3,
+        "peak": 3.7
+      },
+      "toneDry": {
+        "ms": 10054,
+        "x": 2,
+        "peak": 3.803
+      },
+      "djrust": {
+        "ms": 443,
+        "x": 45.1,
+        "peak": 0.735
+      },
+      "djrustDsp": {
+        "ms": 355,
+        "x": 56.3,
+        "peak": null
+      },
+      "waveDsp": {
+        "ms": 386,
+        "x": 51.9,
+        "peak": null
+      }
+    }
+  ],
+  "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+}
