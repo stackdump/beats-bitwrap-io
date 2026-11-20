@@ -20,12 +20,13 @@ export class Panels {
       if (this.current === 'mcp' && (type === 'session' || type === 'user')) this.render();
       if (this.current === 'phone' && type === 'user') { this.phoneStop(); this.render(); }
       if ((this.current === 'compose' || this.current === 'user') && type === 'user') this.render();
+      if (this.current === 'lists' && (type === 'playlists' || type === 'user' || type === 'program' || type === 'eval')) { this._noFocus = true; this.render(); this._noFocus = false; }
       if (this.current === 'compose' && (type === 'check' || type === 'program')) this.refreshFork();
     });
   }
 
   show(which) {
-    const tb = { compose: 'btn-compose', mcp: 'btn-mcp', phone: 'btn-phone', user: 'btn-user', share: 'btn-share', open: 'btn-open' }[which];
+    const tb = { compose: 'btn-compose', mcp: 'btn-mcp', phone: 'btn-phone', lists: 'btn-lists', user: 'btn-user', share: 'btn-share', open: 'btn-open' }[which];
     if (this.current === which) return this.close();
     this.close();
     this.current = which;
@@ -43,7 +44,7 @@ export class Panels {
     const inPanel = !ae || ae === document.body || this.el.drawer.contains(ae) || !!(this.app.pop && this.app.pop.contains(ae));
     this.el.drawer.hidden = true;
     this.popClose();
-    for (const b of ['btn-compose', 'btn-mcp', 'btn-phone', 'btn-user', 'btn-share', 'btn-open']) this.el[b].setAttribute('aria-expanded', 'false');
+    for (const b of ['btn-compose', 'btn-mcp', 'btn-phone', 'btn-lists', 'btn-user', 'btn-share', 'btn-open']) this.el[b].setAttribute('aria-expanded', 'false');
     const was = this.trigger;
     this.current = null;
     this.trigger = null;
@@ -66,13 +67,21 @@ export class Panels {
     if (w === 'share') return this.share();
     if (w === 'open') return this.open();
     const body = this.el['drawer-body'];
-    const title = { compose: 'Compose', mcp: 'MCP', phone: 'Phone', user: this.app.user ? 'Account' : 'Sign in' }[w];
+    const title = { compose: 'Compose', mcp: 'MCP', phone: 'Phone', lists: 'Playlists', user: this.app.user ? 'Account' : 'Sign in' }[w];
     this.el['drawer-title'].textContent = title;
-    body.replaceChildren(...(w === 'compose' ? this.composeBody() : w === 'mcp' ? this.mcpBody() : w === 'phone' ? this.phoneBody() : this.userBody()));
+    body.replaceChildren(...(w === 'compose' ? this.composeBody() : w === 'mcp' ? this.mcpBody() : w === 'phone' ? this.phoneBody() : w === 'lists' ? this.listsBody() : this.userBody()));
     this.el.drawer.hidden = false;
     this.popClose();
     const first = body.querySelector('textarea:not(:disabled), input:not(:disabled), select:not(:disabled), button:not(:disabled)'); // a disabled control cannot take the focus
     if (first && !this._noFocus) first.focus({ preventScroll: true });
+  }
+
+  // ---- playlists (playlists.js draws the body) ----------------------------------------------------------------------
+
+  listsBody() {
+    const pl = this.app.playlists;
+    if (!pl) return [h('p', { class: 'note warn' }, 'Playlists did not load in this page.')];
+    return pl.body(this);
   }
 
   // ---- sign-in ------------------------------------------------------------------------------------------------------

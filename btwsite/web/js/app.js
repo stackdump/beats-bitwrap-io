@@ -94,6 +94,7 @@ export class App {
     const boot = [this.loadWasm(), this.loadInfo()];
     if (!this.record) boot.push(this.loadAuth());
     await Promise.all(boot);
+    if (!this.record) await this.loadPlaylists();
     await this.loadInitial();
     if (!this.manual) this.loop();
     await install(this);
@@ -101,7 +102,7 @@ export class App {
   }
 
   dom() {
-    const ids = ['top', 'hdr', 'h-sec', 'h-sec-txt', 'h-bar', 'h-phrase', 'h-gen', 'h-state', 'h-prog-fill', 'btn-follow', 'banner', 'problems', 'pr-sum', 'pr-sum-txt', 'pr-first', 'pr-dot', 'pr-list', 'decks', 'transport', 'btn-play', 'btn-decks', 't-source', 'st-long', 'st-short', 't-prob', 't-prob-dot', 't-prob-n', 'src-engine', 'src-stream', 't-status', 't-bpm', 't-time', 'level', 'meter', 'examples', 'h-name', 'toasts', 'btn-fmt', 'btn-share', 'btn-open', 'btn-compose', 'btn-mcp', 'btn-phone', 'btn-user', 'user-lbl', 'drawer', 'drawer-title', 'drawer-body', 'drawer-close', 't-hint'];
+    const ids = ['top', 'hdr', 'h-sec', 'h-sec-txt', 'h-bar', 'h-phrase', 'h-gen', 'h-state', 'h-prog-fill', 'btn-follow', 'banner', 'problems', 'pr-sum', 'pr-sum-txt', 'pr-first', 'pr-dot', 'pr-list', 'decks', 'transport', 'btn-play', 'btn-decks', 't-source', 'st-long', 'st-short', 't-prob', 't-prob-dot', 't-prob-n', 'src-engine', 'src-stream', 't-status', 't-bpm', 't-time', 'level', 'meter', 'examples', 'h-name', 'toasts', 'btn-fmt', 'btn-share', 'btn-open', 'btn-compose', 'btn-mcp', 'btn-phone', 'btn-lists', 'btn-user', 'user-lbl', 'drawer', 'drawer-title', 'drawer-body', 'drawer-close', 't-hint'];
     this.el = {};
     for (const id of ids) this.el[id] = $(id);
     this.lights = [...this.el['h-phrase'].children];
@@ -117,6 +118,7 @@ export class App {
     el['btn-mcp'].addEventListener('click', () => this.panel('mcp'));
     el['btn-phone'].addEventListener('click', () => this.panel('phone'));
     el['btn-user'].addEventListener('click', () => this.panel('user'));
+    el['btn-lists'].addEventListener('click', () => this.panel('lists'));
     el['drawer-close'].addEventListener('click', () => this.closePanel());
     el['btn-follow'].addEventListener('click', () => this.setFollow(!this.follow.on));
     el['btn-decks'].addEventListener('click', () => {
@@ -146,7 +148,11 @@ export class App {
     const gesture = () => { if (!this.manual && !this.ctx && this.audioWanted()) this.ensureAudio(); };
     document.addEventListener('pointerdown', gesture, { capture: true });
     document.addEventListener('keydown', (e) => this.globalKey(e), { capture: true });
-    window.addEventListener('hashchange', () => this.openHash().catch((e) => this.showError(e)));
+    window.addEventListener('hashchange', () => {
+      const pl = this.playlistHash && this.playlistHash.exec(location.hash);
+      if (pl && this.playlists) this.playlists.openShared(pl[1]);
+      else this.openHash().catch((e) => this.showError(e));
+    });
     window.addEventListener('resize', () => this.editor.measureNow());
     this.updateFollowButton();
   }
@@ -242,6 +248,18 @@ export class App {
     this.emit('user');
   }
 
+  /** Playlists (playlists.js): kept in this browser, synced with the account when signed in. */
+  async loadPlaylists() {
+    try {
+      const m = await import('./playlists.js');
+      this.playlists = new m.PlaylistController(this);
+      this.playlistHash = m.SHARE_HASH_RE;
+      if (this.user) this.playlists.sync();
+    } catch (e) {
+      console.warn('btw: no playlists', e);
+    }
+  }
+
   // ---- loading programs ---------------------------------------------------------------------------------
 
   async loadInitial() {
@@ -253,7 +271,10 @@ export class App {
       this.showError(e);
       return;
     }
-    if (location.hash.length > 1) return this.openHash();
+    const pl = this.playlistHash && this.playlistHash.exec(location.hash);
+    if (pl && this.playlists) {
+      await this.playlists.openShared(pl[1]);
+    } else if (location.hash.length > 1) return this.openHash();
     // no link: the first example makes a better page than an empty editor
     if (this.examples.length && !this.record) {
       const ex = this.examples.find((e) => /dubstep|matrix|trance/.test(e.name)) || this.examples[0];
@@ -762,6 +783,7 @@ export class App {
 
   songEnded() {
     if (this.driver && this.driver.src && !this.record) {
+      if (this.playlists && this.playlists.onSongEnded()) return; // a playlist goes on to its next track
       this.toast(this.player ? 'The render ended.' : 'The song ended.', 'info');
       this.stop();
     }

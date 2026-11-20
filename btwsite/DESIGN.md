@@ -427,12 +427,29 @@ Two sound sources, one clock interface `{grid()}`: the in-browser **engine** (li
 the AudioContext; opus for download/`<audio>`). Compose and open-by-link start the stream at once; the engine loads behind it and takes over for live edits. In both, the markers follow that source's clock.
 Page state is driven by the SSE events from the server (so MCP `eval`/`load`/`stop` work) and reported back.
 
-**As built (W1).** `btwsite/web/{index.html,css,js}`; tests in `btwsite/test/` (`node --test btwsite/test/unit.mjs`, `node btwsite/test/smoke.mjs [--server URL]`, `smoke.md`).
+**As built (W1).** `btwsite/web/{index.html,css,js}`; tests in `btwsite/test/` (`node --test btwsite/test/unit.mjs btwsite/test/playlists.mjs`, `node btwsite/test/smoke.mjs [--server URL]`, `smoke.md`).
 - *Source rule:* Cmd+Enter plays on the engine once it has loaded, else on the stream; Play after compose / open-by-link uses the stream; the transport's `engine|stream` buttons pin a source. A program is `PUT /api/programs/<cid>` (its canonical text) before it is streamed.
 - *Virtual clock rule:* `BtwRun` puts a program's bar 0 on the first grid it sees *with a clock*, so a virtual source (stream, record mode) returns `grid() = null` until the runtime's own `play` commands have been echoed into its flags (the engine already does). Otherwise every section and generation comes a bar late.
 - *`status()` is expensive* (it hashes every net: ~25 ms a call on a big song); the page asks for it at start, on a section change and every 8 bars, and carries bar/phrase/song_bar/section_bar/generation forward from `marks()` (~1 ms), so a frame costs ~1.5 ms.
 - *Read from the server:* `/api/info` `public_url` (share links), `compose.limits.max_prompt_chars`; optional response header `X-Btw-Bpm` on `/api/render` (else the program's `tempo`, else 120: a program with no `tempo` plays at the render's own tempo, which the page cannot know without it).
 - *Record mode* (the demo video; `btwsite/tools/record-demo.mjs`): `?record=1&cid=<CID>|example=<name>` hides the chrome (a header, the editor, a slim transport bar), follow on, plays; `&clock=manual` uses no audio and no wall clock. `window.__btw`: `ready` (Promise), `setTime(s)`, `frame([s])` (one service+marks+paint pass, synchronous), `info()` -> `{cid,name,bpm,bars,seconds,sections}`, `reset()` (the runtime only counts forward: a rewind is a reset), `recorder.start()/stop()` (MediaRecorder on the master gain; `stop()` resolves to base64 webm/opus). Markers are inline styles written from `marks()` by one function of (marks, text, time): no CSS animation, no rAF dependence, the follow-scroll ease is computed from the fake clock; the same fake times are the same pixels (smoke step 9 compares screenshot hashes). Frames must be rendered in increasing time order.
+
+## Playlists — the "lists" panel (served by btwserve, not this Go server)
+
+A playlist is an account's ordered list of program CIDs (`{id, owner, name, items:[{id, cid, title?, added_at, note?}],
+visibility, share_token?, version}`). It is private by default and can be shared by a read-only link
+(`https://<site>/#playlist=<token>`). The API is `/api/playlists/*` in **btwserve** (djrust-vevr-se
+`crates/btwserve/src/playlists`), which checks the account session this Go server issues against the same `-data`
+files. The Go server is unchanged and answers 404 there until nginx routes the path. The contract (routes, auth,
+sync and merge rules, limits, nginx) is `docs/RUST-SERVER.md` §10 (branch `plan/rust-server`).
+
+Page side: `js/playlists-store.js` holds the local store (localStorage `btw-playlists-v1`, try/catch, memory when
+storage throws), the item-level three-way merge and `syncAll`, and has no DOM. `js/playlists.js` is the panel: add
+the current track, play a list through (prev / next, and when a song ends `App.songEnded` asks it for the next
+track), and share or stop sharing. Signed out, lists stay in the browser. On the first sign-in they join the
+account. A 404 from `/api/playlists` keeps them local, and the page asks only once per page load. Tests:
+`btwsite/test/playlists.mjs` (store, merge, sync against a fake server with btwserve's 409 rules) and smoke step 12
+(the panel end to end against `mock-server.mjs`'s small `/api/playlists`; `--no-playlists` turns it off).
 
 ## Cards (G4) — share previews in a btw style
 Reuse beats' mechanism (`internal/share/share_page.go` for the `og:` / `twitter:` meta page, `internal/share/share_card_png.go` for the PNG: `fogleman/gg` + `golang.org/x/image` fonts, all already in `go.mod`;

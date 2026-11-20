@@ -16,7 +16,7 @@ export class ApiError extends Error {
 export function apiErrorFrom(status, body, retryAfterHeader) {
   const e = body && typeof body === 'object' && body.error && typeof body.error === 'object' ? body.error : {};
   const ra = Number(e.retry_after || retryAfterHeader || 0) || 0;
-  const details = e.details || (body && (body.attempts || body.diagnostics) ? { attempts: body.attempts, diagnostics: body.diagnostics } : null);
+  const details = e.details || (body && (body.attempts || body.diagnostics) ? { attempts: body.attempts, diagnostics: body.diagnostics } : null) || (body && body.playlist && typeof body.playlist === 'object' ? { playlist: body.playlist } : null); // a 409 from /api/playlists carries the server's copy
   return new ApiError({ status, code: e.code || (status === 401 ? 'auth_required' : status === 429 ? 'rate_limited' : `http_${status}`), message: e.message || '', retryAfter: ra, details });
 }
 

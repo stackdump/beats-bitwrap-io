@@ -44,6 +44,10 @@ export function makeApi({ base = '', fetchFn = (...a) => fetch(...a) } = {}) {
     if (!res.ok) throw apiErrorFrom(res.status, typeof body === 'object' ? body : null, res.headers.get('Retry-After'));
     return body;
   }
+  const plSeg = seg(/^pl_[A-Za-z0-9_-]{16,32}$/, 'a playlist id');
+  const tokSeg = seg(/^[A-Za-z0-9_-]{22}$/, 'a playlist link token');
+  const itemSeg = seg(/^[A-Za-z0-9_-]{8,40}$/, 'an item id');
+  const ifMatch = (v) => (v ? { 'If-Match': `"${v}"` } : {});
   return {
     base,
     info: () => req('GET', '/api/info'),
@@ -79,5 +83,17 @@ export function makeApi({ base = '', fetchFn = (...a) => fetch(...a) } = {}) {
     devices: () => req('GET', '/api/devices'),
     unpairDevice: rejecting((id) => req('DELETE', `/api/devices/${sidSeg(id)}`)),
     pushDevice: rejecting((id, body) => req('POST', `/api/devices/${sidSeg(id)}/push`, { json: body })),
+    // playlists (btwserve, docs/RUST-SERVER.md "Playlists"): the signed-in account's, and read-only share links
+    playlists: () => req('GET', '/api/playlists'),
+    createPlaylist: (body) => req('POST', '/api/playlists', { json: body }),
+    getPlaylist: rejecting((id) => req('GET', `/api/playlists/${plSeg(id)}`)),
+    putPlaylist: rejecting((id, body, version) => req('PUT', `/api/playlists/${plSeg(id)}`, { json: body, headers: ifMatch(version) })),
+    patchPlaylist: rejecting((id, body, version) => req('PATCH', `/api/playlists/${plSeg(id)}`, { json: body, headers: ifMatch(version) })),
+    deletePlaylist: rejecting((id) => req('DELETE', `/api/playlists/${plSeg(id)}`)),
+    addPlaylistItem: rejecting((id, item, version) => req('POST', `/api/playlists/${plSeg(id)}/items`, { json: item, headers: ifMatch(version) })),
+    removePlaylistItem: rejecting((id, item, version) => req('DELETE', `/api/playlists/${plSeg(id)}/items/${itemSeg(item)}`, { headers: ifMatch(version) })),
+    sharePlaylist: rejecting((id, rotate) => req('POST', `/api/playlists/${plSeg(id)}/share`, { json: rotate ? { rotate: true } : {} })),
+    unsharePlaylist: rejecting((id) => req('DELETE', `/api/playlists/${plSeg(id)}/share`)),
+    sharedPlaylist: rejecting((token) => req('GET', `/api/playlists/p/${tokSeg(token)}`)),
   };
 }

@@ -7,7 +7,7 @@
 // signature is accepted), compose (canned programs), sessions (SSE + reports) and two test-only routes
 // (/__push/<id>, /__state/<id>).
 //
-//   node btwsite/test/mock-server.mjs [--port 18197] [--web btwsite/web] [--examples btwsite/examples] [--mock-wasm] [--csp strict|<policy>]
+//   node btwsite/test/mock-server.mjs [--port 18197] [--web btwsite/web] [--examples btwsite/examples] [--mock-wasm] [--no-playlists] [--csp strict|<policy>]
 //
 // --csp sets that Content-Security-Policy (and X-Frame-Options: DENY) on every response. `strict` is the policy the page
 // needs and no more (see STRICT_CSP): the smoke run under it (`smoke.mjs --strict-csp`) is the proof that the server's
@@ -32,6 +32,7 @@ const PORT = Number(arg('port', 18197));
 const WEB = path.resolve(arg('web', path.join(here, '..', 'web')));
 const EXAMPLES = path.resolve(arg('examples', path.join(here, '..', 'examples')));
 const FORCE_MOCK = arg('mock-wasm', false) === true;
+const NO_PLAYLISTS = arg('no-playlists', false) === true; // a server without btwserve's /api/playlists (it answers 404)
 const STRICT_CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 const CSP = arg('csp', null) === 'strict' ? STRICT_CSP : typeof arg('csp', null) === 'string' ? arg('csp', null) : null;
 
@@ -101,6 +102,45 @@ function userOf(req) {
   const a = req.headers.authorization || '';
   if (a.startsWith('Bearer ')) return tokens.get(a.slice(7)) || null;
   return users.get(cookies(req).btw_session) || null;
+}
+
+// ---- playlists (btwserve's rules, kept small; the real ones: djrust-vevr-se crates/btwserve/src/playlists) ----------
+const playlists = new Map(); // id -> {owner, ...playlist}
+let plN = 0;
+const plVersion = (pl) => crypto.createHash('sha256').update(JSON.stringify([pl.name, pl.visibility, pl.share_token || null, pl.items])).digest('hex').slice(0, 32);
+const plView = (pl) => { const { owner, ...v } = pl; v.count = v.items.length; if (v.share_token) v.share_url = `https://btw.bitwrap.io/#playlist=${v.share_token}`; return { owner, ...v }; };
+const plItems = (items) => (Array.isArray(items) ? items : []).filter((it) => it && /^z[1-9A-HJ-NP-Za-km-z]{20,80}$/.test(it.cid)).map((it) => ({ id: it.id || `it_${crypto.randomBytes(9).toString('base64url')}`, cid: it.cid, added_at: it.added_at || new Date().toISOString(), ...(it.title ? { title: String(it.title).slice(0, 120) } : {}), ...(it.note ? { note: String(it.note).slice(0, 500) } : {}) }));
+async function playlistRoute(req, res, m, p) {
+  let mm;
+  if (m === 'GET' && (mm = /^\/api\/playlists\/p\/([A-Za-z0-9_-]{22})$/.exec(p))) {
+    const pl = [...playlists.values()].find((x) => x.share_token === mm[1] && x.visibility !== 'private');
+    if (!pl) return err(res, 404, 'not_found', 'this playlist link is not shared (any more)');
+    return send(res, 200, { name: pl.name, count: pl.items.length, items: pl.items.map((it) => (it.title ? { cid: it.cid, title: it.title } : { cid: it.cid })) }, { 'Access-Control-Allow-Origin': '*' });
+  }
+  const u = userOf(req);
+  if (!u) return err(res, 401, 'auth_required', 'sign in to keep playlists on your account');
+  const b = m === 'GET' || m === 'DELETE' ? {} : await readJson(req);
+  const seal = (pl) => { pl.version = plVersion(pl); pl.updated = new Date().toISOString(); return pl; };
+  if (p === '/api/playlists' && m === 'GET') return send(res, 200, { account: u.id, playlists: [...playlists.values()].filter((x) => x.owner === u.id).map(plView) });
+  if (p === '/api/playlists' && m === 'POST') {
+    const pl = seal({ id: `pl_${String(++plN).padStart(16, '0')}`, owner: u.id, name: String(b.name || 'Playlist').slice(0, 80), items: plItems(b.items), visibility: 'private', created: new Date().toISOString() });
+    playlists.set(pl.id, pl);
+    return send(res, 201, plView(pl));
+  }
+  if (!(mm = /^\/api\/playlists\/(pl_[A-Za-z0-9_-]{16,32})(\/share)?$/.exec(p))) return err(res, 404, 'not_found', 'no such route');
+  const pl = playlists.get(mm[1]);
+  if (!pl || pl.owner !== u.id) return err(res, 404, 'not_found', 'no such playlist on your account');
+  const im = (req.headers['if-match'] || '').replace(/^W\//, '').replace(/"/g, '');
+  if (im && im !== '*' && im !== pl.version) return send(res, 409, { error: { code: 'conflict', message: 'changed since your copy' }, playlist: plView(pl) });
+  if (mm[2]) {
+    if (m === 'POST') { if (b.rotate || !pl.share_token) pl.share_token = crypto.randomBytes(16).toString('base64url'); if (pl.visibility === 'private') pl.visibility = 'link'; }
+    else { pl.share_token = undefined; pl.visibility = 'private'; }
+    return send(res, 200, plView(seal(pl)));
+  }
+  if (m === 'GET') return send(res, 200, plView(pl));
+  if (m === 'PUT') { pl.name = String(b.name || pl.name).slice(0, 80); pl.items = plItems(b.items); return send(res, 200, plView(seal(pl))); }
+  if (m === 'DELETE') { playlists.delete(pl.id); return send(res, 200, { deleted: pl.id }); }
+  return err(res, 405, 'bad_request', 'not here');
 }
 
 // ---- the render: a click track as a streaming WAV --------------------------------------------------------------------
@@ -237,6 +277,8 @@ async function route(req, res) {
     if (m === 'POST') { const t = `btw_${crypto.randomBytes(32).toString('base64url').slice(0, 43)}`; tokens.set(t, { ...u, via: 'token' }); return send(res, 200, { token: t }); }
     if (m === 'DELETE') { for (const [k, v] of tokens) if (v.id === u.id) tokens.delete(k); return send(res, 200, { ok: true }); }
   }
+  // playlists: btwserve's /api/playlists in miniature (one account per signed-in user, If-Match/409, share links)
+  if (!NO_PLAYLISTS && (p === '/api/playlists' || p.startsWith('/api/playlists/'))) return playlistRoute(req, res, m, p);
   if (m === 'POST' && p === '/api/compose') { const [st, body, hd] = compose(await readJson(req), userOf(req)); return send(res, st, body, hd || {}); }
   // sessions
   if (m === 'POST' && p === '/api/session') {
@@ -271,6 +313,7 @@ async function route(req, res) {
   if ((mm = /^\/__state\/([^/]+)$/.exec(p))) { const s = sessions.get(mm[1]); return s ? send(res, 200, { state: s.state, replies: s.replies, last: s.last }) : err(res, 404, 'no_session', 'no such session'); }
   if (p === '/__sessions') return send(res, 200, [...sessions.keys()]);
   if (p === '/__renders') return send(res, 200, renderLog);
+  if (p === '/__playlists') return send(res, 200, [...playlists.values()]);
 
   // static
   let file = path.join(WEB, p === '/' ? 'index.html' : p);

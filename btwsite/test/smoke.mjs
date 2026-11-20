@@ -651,7 +651,7 @@ try {
       await ready();
       const unnamed = async () => page.eval(`[...document.querySelectorAll('button, a[href], input, select, textarea')].filter((e) => !e.closest('[hidden]') && e.type !== 'hidden' && !(e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') && document.getElementById(e.getAttribute('aria-labelledby')) && document.getElementById(e.getAttribute('aria-labelledby')).textContent) || (e.labels && [...e.labels].map((l) => l.textContent).join('')) || e.textContent || e.title || '').trim()).map((e) => e.outerHTML.slice(0, 90))`);
       let bad = await unnamed();
-      for (const b of ['btn-compose', 'btn-mcp', 'btn-user']) {
+      for (const b of ['btn-compose', 'btn-mcp', 'btn-lists', 'btn-user']) {
         await page.click(`#${b}`);
         await page.waitFor('!document.getElementById("drawer").hidden', 3000);
         bad = bad.concat(await unnamed());
@@ -669,6 +669,65 @@ try {
       }
       check('every button, link, input and select has an accessible name (page and each panel)', bad.length === 0, bad.join('\n         '));
     }
+  }
+
+  // ---- 12. playlists: local while signed out, synced on sign-in, play-through, a share link ---------------------------------------------------
+  step = 12;
+  if (want() && isMock) {
+    await page.goto(url());
+    await ready();
+    await page.eval('fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).then(() => localStorage.removeItem("btw-playlists-v1"))', true);
+    await page.goto(url());
+    await ready();
+    await page.waitFor('__app.playlists && __app.report && __app.report.ok', 6000);
+    await page.click('#btn-lists');
+    await page.waitFor('document.getElementById("drawer-title").textContent==="Playlists"', 3000);
+    check('the lists panel opens, and signed out it says playlists stay in this browser', /Signed out: playlists are kept in this browser/.test(await q('#drawer-body')), await q('#drawer-body'));
+    await page.eval('(()=>{const i=document.querySelector("#drawer-body input[aria-label=\'New playlist name\']"); i.focus();})()');
+    await page.type('smoke set');
+    await page.eval('[...document.querySelectorAll("#drawer-body button")].find(b=>b.textContent==="new playlist").click()');
+    await page.waitFor('[...document.querySelectorAll("#drawer-body button")].some(b=>b.textContent==="+ add")', 3000);
+    await page.eval('[...document.querySelectorAll("#drawer-body button")].find(b=>b.textContent==="+ add").click()');
+    await sleep(300);
+    await page.eval('[...document.querySelectorAll("#drawer-body button")].find(b=>b.textContent==="+ add").click()');
+    await sleep(300);
+    const local = JSON.parse(await page.eval('localStorage.getItem("btw-playlists-v1")'));
+    const cid = await page.eval('__app.report.cid');
+    check('signed out, a playlist is made and the current track added twice, kept in localStorage', local.lists.length === 1 && local.lists[0].items.length === 2 && local.lists[0].items.every((i) => i.cid === cid) && local.lists[0].owner === null, JSON.stringify(local).slice(0, 300));
+    await shot(20, 'playlists-local');
+    await page.click('#btn-user');
+    await page.waitFor('document.getElementById("drawer-title").textContent==="Sign in"', 3000);
+    await page.eval('[...document.querySelectorAll("#drawer-body button")].find(b=>/browser(\'s)? key/i.test(b.textContent)).click()');
+    await page.waitFor('__app.user', 6000);
+    await page.waitFor('__app.playlists.state === "synced"', 6000);
+    const srv = JSON.parse(await (await fetch(T('__playlists'))).text());
+    const uid = await page.eval('__app.user.id');
+    const mine = srv.filter((x) => x.owner === uid);
+    check('signing in merges the local playlist into the account (items and their ids)', mine.length === 1 && mine[0].name === 'smoke set' && mine[0].items.map((i) => i.id).join() === local.lists[0].items.map((i) => i.id).join(), JSON.stringify(mine).slice(0, 300));
+    await page.click('#btn-lists');
+    await page.waitFor('document.getElementById("drawer-title").textContent==="Playlists"', 3000);
+    await page.eval('(() => { const b = document.querySelector("#drawer-body button.pl-name"); if (b.getAttribute("aria-expanded") !== "true") b.click(); })()');
+    await sleep(150);
+    await page.eval('[...document.querySelectorAll("#drawer-body button")].find(b=>b.textContent==="share by link").click()');
+    await page.waitFor('document.querySelector("#drawer-body input[aria-label=\'Share link\']")', 4000);
+    const shareUrl = await page.eval('document.querySelector("#drawer-body input[aria-label=\'Share link\']").value');
+    const token = (/#playlist=([A-Za-z0-9_-]{22})$/.exec(shareUrl) || [])[1];
+    const pub = token ? await (await fetch(T(`api/playlists/p/${token}`))).json() : {};
+    check('share by link gives a #playlist= URL; the link shows the name and CIDs only', !!token && pub.name === 'smoke set' && pub.items.length === 2 && !JSON.stringify(pub).includes('ed25519') && !('owner' in pub), `${shareUrl} ${JSON.stringify(pub)}`);
+    await shot(21, 'playlists-shared');
+    await page.eval('[...document.querySelectorAll("#drawer-body button")].find(b=>b.textContent==="▶ play").click()');
+    await page.waitFor('__app.playlists.queue && __app.playlists.queue.index === 0', 4000);
+    const advanced = await page.eval('(() => { const r = __app.playlists.onSongEnded(); return r && __app.playlists.queue.index === 1; })()');
+    const ended = await page.eval('(() => { const r = __app.playlists.onSongEnded(); return r === false && __app.playlists.queue === null; })()');
+    check('a playlist plays through: a song ending goes to the next track, and the last one ends the list', advanced === true && ended === true, `${advanced} ${ended}`);
+    await fresh(url('', `#playlist=${token}`));
+    await ready();
+    await page.waitFor('__app.playlists && __app.playlists.shared && /Shared playlist/.test(document.getElementById("drawer-body").textContent)', 6000);
+    check('opening a share link shows the shared playlist, read-only, with play all and save a copy', /Shared playlist: smoke set/.test(await q('#drawer-body')) && /save a copy/.test(await q('#drawer-body')), await q('#drawer-body'));
+    await shot(22, 'playlists-link');
+    await page.eval('__app.playlists.shared = null; history.replaceState(null, "", location.pathname + location.search); location.hash = "#playlist=' + token + '"');
+    await page.waitFor('__app.playlists.shared && __app.playlists.shared.items.length === 2', 6000);
+    check('and a #playlist= link followed inside the open page (hashchange) opens it too', true);
   }
 
   // ---- 10. no console errors anywhere ----------------------------------------------------------------------------------------------------------------

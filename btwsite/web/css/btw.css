@@ -336,3 +336,14 @@ html.record .t-status::before { display: none !important; }
 .drawer .pair-device { border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .drawer .pair-device > div { flex-basis: 100%; }
 .pair-page { max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+
+/* the playlists panel (playlists.js) */
+.drawer .pl-list { border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
+.drawer .pl-list .row, .drawer .pl-now .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.drawer .pl-name { font-weight: 600; }
+.drawer .pl-items { margin: 0; padding-left: 2.2em; display: flex; flex-direction: column; gap: 2px; }
+.drawer .pl-items li { display: flex; gap: 6px; align-items: center; }
+.drawer .pl-items li .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawer .pl-items li.on .grow { color: var(--accent); }
+.drawer .pl-add { align-items: flex-end; } .drawer .pl-add > button { flex: 0 0 auto; }
+.drawer .pl-add select { max-width: 14em; }
