@@ -8,6 +8,8 @@ should be as efficient as possible.
 Status: **phase 1 has a working prototype** (the render route), measured against the live Go route. It is not
 deployed. The prototype is `crates/btwserve` on branch `plan/rust-render-server` of the private engine repo
 `stackdump/djrust-vevr-se` (it links private crates, so it cannot live in this public repo; see Licensing).
+btwserve also carries the first route that is new rather than ported, **playlists** (§10). That route is live
+only once nginx sends `/api/playlists/` to it.
 
 ## 1. What renders today
 
@@ -74,8 +76,8 @@ Deploy today: `btwsite/deploy/deploy.sh` from a laptop (not the push webhook), s
 - **nginx picks the process per location.** The Rust server listens on `127.0.0.1:18098` (service `btw-rust`).
   A route moves when its `location` block's `proxy_pass` changes from `:18097` to `:18098`. Rollback is the same
   one-line change back. A route group that shares in-memory state moves as one block (see the order).
-- **The Rust server answers only what has moved**, and a JSON 404 for the rest, so a mis-routed request fails
-  loudly instead of being half-served.
+- **The Rust server answers only what has moved** (and what is new: `/api/playlists/`, §10), and a JSON 404 for
+  the rest, so a mis-routed request fails loudly instead of being half-served.
 - **Parity is a diff, not a reading.** `crates/btwserve/bench/compare.sh` sends the same requests to both
   servers and compares status, headers (minus `Date`) and the body hash. Each phase adds its cases. A route moves
   when the diff is clean, or when every remaining difference is written down here.
@@ -265,3 +267,222 @@ adds ~9% engine work over 44.1 kHz.
    complete file takes `Range`).
 6. **The engine itself** (djrust): the 128-frame block and the lazy section loading are already there. Profile
    `djhost::deck::offline` on the corpus before guessing.
+
+## 10. Playlists (`/api/playlists/*`): a new route that starts in Rust
+
+Playlists are a new feature, not a port: the Go server has no such route, so it is built in btwserve first
+(`crates/btwserve/src/playlists/`, branch `feat/btwserve-playlists` of djrust-vevr-se) and the Go server is not
+changed. A user composes a run of tracks on the phone and opens them on the desktop or the web, or the other way
+round. **These routes are live only once nginx sends `/api/playlists/` to btwserve** (the block is below). Until then
+the Go server answers 404 there, and the page keeps every playlist in the browser and says so.
+
+### Data model
+
+```text
+Playlist { id: "pl_<16 base64url>", owner: <account uid>, name: 1..80 chars, items: [Item], created, updated (RFC 3339 UTC),
+           visibility: private | link | public, share_token?: 22 base64url (128 bits), version: 32 hex }
+Item     { id: 8..40 base64url, cid: <program CID>, title?: ≤120, added_at, note?: ≤500 }
+```
+
+- An item names a program by **CID** and never copies its text. The program is the public CC0
+  `<data>/programs/<cid>.json` the Go server stores; a client opens it with `GET /api/programs/<cid>`. A client puts a
+  program in the store before adding it to a list (the page does `PUT /api/programs/<cid>`). A private program
+  (`#! visibility: private`, restricted sounds, assets) is never sent, so it cannot go into a list.
+- **Order matters, and the same CID may appear more than once**, so each item has its own `id`. Move and remove name
+  the item, and the merge matches on it. A client may choose the ids, so a list made offline keeps its item ids on the
+  server.
+- `version` = the first 128 bits of sha256 over the canonical JSON of `{id, name, visibility, share, items}`: the
+  content, not the timestamps. Two copies with the same version are the same list. It is the `ETag`.
+- `visibility`: `private` (the default; no link works), `link` (the share token opens it read-only), `public` (the
+  same as `link` today; reserved for a listing that does not exist).
+
+### Auth: the Go server's account, verified in Rust
+
+No second account system. btwserve checks the same three credentials the Go server accepts, **against the Go
+server's own files** in the shared `-data` directory. btwserve issues nothing:
+
+| credential | issued by Go | btwserve reads | check |
+|---|---|---|---|
+| cookie `btw_session` | `POST /api/auth/login` (a signed challenge) | `BTW_SESSION_SECRET` (env, as Go), else `<data>/session.secret` (hex, 0600) | `b64url(payload).b64url(HMAC-SHA256(key, "btw-session-v1\n" ‖ payload))`, payload `{"u","e"}`, `e` not passed, `u` a valid uid |
+| `Authorization: Bearer btw_…` | `POST /api/auth/token` | `<data>/tokens.json` | `hex(sha256(token))` is a record's `hash` |
+| `Authorization: BtwDevice <device>.<ts>.<sig>` | `POST /api/pair/claim` (the phone's QR pairing) | `<data>/devices.json` (public keys), `<data>/site.json` | Ed25519 over the `btw-pair/2 request` text (site id), else `btw-pair/1` under each accepted host; ts within ±2 min; each signature used once |
+
+What is shared, and how:
+
+- **The cookie key is a shared secret, read-only for btwserve.** The Go server makes `session.secret` on its first
+  start. btwserve never makes one. Without it (and without `BTW_SESSION_SECRET`) every playlist route answers
+  `503 unavailable`, so a misconfigured btwserve cannot sign everybody out by making a key of its own. Both
+  processes run with the same `-data` directory and the same env file (`~/.env-services/btw-bitwrap`), so a
+  `BTW_SESSION_SECRET` set there reaches both. Rotating the key signs everybody out of both at once.
+- **tokens.json and devices.json are shared state, read-only for btwserve.** They are re-read when their size or
+  mtime changes (Go replaces them by rename), so a token revoked on Go, or a phone unpaired, is refused by btwserve
+  on its next request. A cookie cannot be revoked in Go either: it is good until its `e` (7 days).
+- **Nothing secret is logged.** btwserve logs no request headers, cookies, tokens or bodies. Account files are named
+  by a hash of the uid. The share-link lookup's path holds the token, so its nginx block turns the access log off.
+- Accepted hosts (Go's `acceptedHosts()`): the `-public-url` host, `-alt-origins`, `-legacy-hosts` (default
+  `btw.bitwrap.io`). btwserve takes the same flags, so a phone paired under v1 (host-bound) keeps working.
+- Ed25519 is checked with `verify_strict` (it refuses small-order keys and non-canonical signatures). Go's
+  `ed25519.Verify` is more lenient. An honest phone's signature passes both.
+- Parity with Go is pinned by tests, not by reading: a cookie minted by Go's `makeCookieValue` checks in Rust byte for
+  byte, `btwsite/testdata/pair/vectors{,-v2}.json` verify in Rust, and `crates/btwserve/bench/playlists_go_session.py`
+  runs both servers on one data dir. It signs in on Go, then uses the cookie and a minted token on btwserve, revokes
+  the token on Go, and expects 401 from btwserve. It passed on 2026-11-19.
+
+### Same-origin and CSRF (as Go's `crossSite`, the 2026-10-09 audit conventions)
+
+- Every route except the share link refuses a request a browser started from another site: an `Origin` that is not
+  the request's own host or one of the accepted hosts (`null` included), or, with no Origin,
+  `Sec-Fetch-Site: cross-site|same-site` → `403 cross_site`. curl, the phone and the desktop app send neither and pass.
+- A write with a body must be `Content-Type: application/json` (415 otherwise). A cross-site form cannot send that
+  without a CORS preflight, and btwserve answers no preflight for these routes.
+- No CORS on account routes. The share link answers `Access-Control-Allow-Origin: *` without credentials (the cookie is
+  never read there) and `Referrer-Policy: no-referrer`.
+- Every answer is `Cache-Control: no-store`, `Vary: Cookie, Authorization`, with the site's security headers (CSP,
+  nosniff, `X-Frame-Options: DENY`, HSTS) from btwserve's shared header layer.
+- btwserve binds `127.0.0.1:18098`. It needs no ufw rule (pflow.dev host ops, 2026-10-09: app ports are loopback-only,
+  behind nginx).
+
+### Endpoints (JSON; errors are Go's `{"error":{"code","message","retry_after"?}}`)
+
+| method and path | body | answer |
+|---|---|---|
+| `GET /api/playlists` | | `{account, playlists:[Playlist + count, share_url?], limits}` |
+| `POST /api/playlists` | `{name, items?, visibility?}` | 201, the playlist, `Location`, `ETag` |
+| `GET /api/playlists/{id}` | | the playlist; `If-None-Match` → 304 |
+| `PUT /api/playlists/{id}` | `{name, items, visibility?}` (the whole list: what sync sends) | the playlist |
+| `PATCH /api/playlists/{id}` | `{name?, visibility?}` | the playlist |
+| `DELETE /api/playlists/{id}` | | `{deleted: id}` |
+| `POST /api/playlists/{id}/items` | `{cid, title?, note?, id?, position?}` | the playlist |
+| `DELETE /api/playlists/{id}/items/{item}` | | the playlist |
+| `POST /api/playlists/{id}/items/{item}/move` | `{to: index}` | the playlist |
+| `POST /api/playlists/{id}/share` | `{rotate?: true}` | the playlist, `visibility: link`, `share_token`, `share_url` |
+| `DELETE /api/playlists/{id}/share` | | the playlist, `visibility: private`, no token |
+| `GET /api/playlists/p/{token}` | | `{name, count, items:[{cid, title?}]}`: read-only, anonymous |
+
+- **Optimistic concurrency.** Every write takes `If-Match: "<version>"` (or `*`). It is optional, and the web page
+  and the apps always send it. A stale one is `409 conflict`, with the server's copy as `playlist` and its `ETag`.
+- **Ownership.** One account's playlists are one file, and every lookup is inside the caller's file. Another
+  account's id is `404 not_found`, the same answer as an id that never existed.
+- **The share link** shows the list's name and its items' CIDs and titles. It never shows the owner, the account's
+  other lists, notes, item ids or the playlist id. A token is 128 random bits. "New link" (`rotate`) ends the old one,
+  and "stop sharing" ends it. The page's link is `https://beatscript.app/#playlist=<token>`: the token is in the
+  fragment, so it is not sent with the page request.
+- **Limits** (flags, per account unless said): 100 playlists (`-playlists-max`), 500 items each
+  (`-playlists-max-items`), 512 KiB account file (`-playlists-account-kb`; 413 `too_large`), 256 MiB over every
+  account (`-playlists-total-mb`; 507 `storage_full`), 60 writes/min (`-playlists-writes-min`), 300 requests/min
+  (`-playlists-requests-min`, and twice that per address), 120 link lookups/min per address
+  (`-playlists-resolve-min`). Over a rate is 429 with `Retry-After`. Request bodies are capped at the account-file size.
+
+### Storage: one JSON file per account
+
+`<data>/playlists/<hex(sha256("btw-playlists-v1\n" ‖ uid))[:32]>.json` (0600), written to a temp file, fsynced, renamed,
+directory fsynced. Why not SQLite:
+
+- Every operation is "read or replace one account's playlists", which is one small file (≤ 512 KiB).
+- The Go server keeps its state the same way (`tokens.json`, `devices.json`, `programs/*.json`), so both servers'
+  data is backed up, inspected and restored alike.
+- Deleting an account's playlists (`/delete-account`) is deleting one file.
+- No C dependency: rusqlite bundles SQLite's C, and btwserve builds without a C toolchain.
+
+What a database would add is concurrency across processes and queries across accounts, and neither is needed. Only
+btwserve writes these files. Writes for one account are serialised by a per-account lock. The one cross-account
+lookup (share token → playlist) is an in-memory index rebuilt from the files at start. A file that does not parse
+is reported and left alone, never overwritten.
+
+Back up `<data>/playlists/` with the rest of `-data`. The privacy page and `/delete-account` will need a line about
+playlists (today they cover programs, tokens and devices).
+
+### The client contract (web, Android, desktop)
+
+The web page implements it in `btwsite/web/js/playlists-store.js` (the store and the sync) and `playlists.js` (the
+panel), on branch `feat/playlists`. The Android app (beatscript-app, `se.vevr.djandroid`) and the desktop app follow
+the same rules:
+
+1. **Offline first.** Keep the lists locally. Every edit is local first and sent later. A list made signed out has no
+   owner. The first account that signs in on that device adopts it and sends it (`POST` with its items and the item
+   ids made locally).
+2. **Sync** on sign-in, when the app comes to the foreground, and about a second after a local edit:
+   `GET /api/playlists`. Then, per local list:
+   - deleted here → `DELETE`;
+   - never sent → `POST`;
+   - changed since its base (the server copy it last matched) → three-way merge with the server's copy, then
+     `PUT … If-Match: "<server version>"`. On 409, merge again with the copy in the answer (up to 3 times);
+   - unchanged → take the server's copy.
+   A list the server no longer has is dropped, unless it changed locally (then it is sent again as a new list). Server
+   lists the device does not have are added. Any network or 5xx failure changes nothing locally. A 404 on
+   `GET /api/playlists` means "this server has no playlists": stay local and do not ask again until restart.
+3. **The merge is by item id**, against the base. A removal on either side wins. An addition on either side is kept:
+   one added locally goes after the item before it locally, and one added on the server goes before the item after it
+   there (so one appended there stays last). A title or note changed locally wins only if it changed locally, and the
+   name likewise. The order is the server's, unless only the local side reordered. Reference implementation and
+   cases: `mergeItems` in `playlists-store.js` and `btwsite/test/playlists.mjs`.
+4. **Playing** a list means fetching each `GET /api/programs/<cid>` and recomputing the CID from the text before
+   playing (as for short links). When a track ends, go to the next one.
+5. **Auth on the phone is the pairing.** Sign every request as for `PUT /api/shares`: `Authorization: BtwDevice
+   <device>.<ts>.<sig>` over the `btw-pair/2 request` text, with the body's SHA-256 (PAIRING.md "What is signed"). The
+   list belongs to the account that paired the phone. Nothing new is stored on the phone. A `410 unpaired` means
+   forget the pairing, as today. The desktop app uses a bearer token from the page's "MCP token" button, or the
+   phone's pairing, until it has a sign-in of its own.
+6. A shared link is `https://<site>/#playlist=<token>`. Any client reads it with `GET /api/playlists/p/<token>` (no
+   credentials) and may offer "save a copy" (a new local list).
+
+Where it hooks into beatscript-app (on gir, `~/Workspace/beatscript-app`, d00c7df): the signed transport is
+`app/src/network/java/se/vevr/djandroid/btw/BtwPairingImpl.kt`, `signed(method, o, h, d, s, path, body)`
+and `http(...)`, which `shareShort()` (`PUT /api/shares`) and `composeProgram()` already use. A `BtwPlaylists`
+interface in `app/src/main/.../btw/` gets a network-flavour implementation over those two functions and an
+offline-flavour stub, in the same way as `BtwPairing`. Local programs are `ProgramStore.kt`, and local lists would
+be a sibling store. The phone's origin can still be `https://btw.bitwrap.io` (phones paired before the move), so the
+nginx block goes on that vhost too.
+
+### nginx (pflow.dev; not applied)
+
+Add to the `beatscript.app` server block (`btwsite/deploy/nginx/beatscript.app.conf`) **and** to the `btw.bitwrap.io`
+one that still proxies `/api/` (`btw.bitwrap.io.redirect.conf`), beside `location /api/render/`. Prefix matching
+picks the longest prefix, so they win over `location /api/` wherever they are placed:
+
+```nginx
+    # Playlists: btwserve (Rust) on :18098. Rollback: delete these two blocks (the Go server answers 404,
+    # and the page keeps playlists in the browser).
+    location /api/playlists/p/ {
+        access_log off;                       # the path is a share token
+        limit_req zone=api burst=30 nodelay;
+        proxy_pass http://127.0.0.1:18098;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+    location /api/playlists {
+        limit_req zone=api burst=30 nodelay;
+        client_max_body_size 512k;            # a whole list on PUT (the server caps it at the account-file size)
+        proxy_pass http://127.0.0.1:18098;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+```
+
+`location /api/playlists` (no trailing slash) also matches the bare `/api/playlists` list route. Check with
+`sudo nginx -t`, then `sudo systemctl reload nginx`. The sites-available tree is a private git repo: commit it there.
+
+### Deploy steps (recommended order; none done)
+
+1. Land `feat/btwserve-playlists` (djrust-vevr-se) onto `plan/rust-render-server`, and `docs/rust-server-playlists`
+   onto `plan/rust-server`. Land `feat/playlists` (beats-bitwrap-io) into `fix/compose-current`, or main, after the
+   page review. The page change is safe to ship first: without the nginx block it stays local and asks the server
+   once per page load.
+2. Build btwserve as P1 item 3 says (the `btwd` docker build's `-p btwserve` twin) and copy it to pflow.dev.
+3. Run it as service `btw-rust` (P1 item 4): the same env file as `btw-bitwrap` (so `BTW_SESSION_SECRET`, if set, is
+   the same), `-data ./data` (the Go server's), `-public-url https://beatscript.app`, `-legacy-hosts btw.bitwrap.io`.
+   Check: `curl -s 127.0.0.1:18098/api/playlists` is a 401 JSON (not 503: 503 means it cannot see the session key).
+4. Add the two nginx blocks to both vhosts, `nginx -t`, reload.
+5. Smoke on the live site: sign in, make a list, add a track, reload (it syncs back), share, open the link in a
+   private window, then `curl -H 'Origin: https://evil.example' -X POST https://beatscript.app/api/playlists` → 403.
+6. Then the phone and desktop clients, against the contract above.
