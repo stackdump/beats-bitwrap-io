@@ -115,7 +115,7 @@ export class App {
   }
 
   dom() {
-    const ids = ['top', 'hdr', 'h-sec', 'h-sec-txt', 'h-bar', 'h-phrase', 'h-gen', 'h-state', 'h-prog-fill', 'btn-follow', 'banner', 'problems', 'pr-sum', 'pr-sum-txt', 'pr-first', 'pr-dot', 'pr-list', 'decks', 'transport', 'btn-play', 'btn-decks', 't-source', 'st-long', 'st-short', 't-prob', 't-prob-dot', 't-prob-n', 'src-engine', 'src-stream', 't-status', 't-bpm', 't-time', 'level', 'meter', 'examples', 'h-name', 'toasts', 'btn-fmt', 'btn-share', 'btn-open', 'btn-compose', 'btn-mcp', 'btn-phone', 'btn-user', 'user-lbl', 'drawer', 'drawer-title', 'drawer-body', 'drawer-close', 't-hint', 'btn-menu', 'tools'];
+    const ids = ['top', 'hdr', 'h-sec', 'h-sec-txt', 'h-bar', 'h-phrase', 'h-gen', 'h-state', 'h-prog-fill', 'btn-follow', 'banner', 'problems', 'pr-sum', 'pr-sum-txt', 'pr-first', 'pr-dot', 'pr-list', 'decks', 'transport', 'btn-play', 'btn-decks', 't-source', 'st-long', 'st-short', 't-prob', 't-prob-dot', 't-prob-n', 'src-engine', 'src-stream', 't-status', 't-bpm', 't-time', 'level', 'meter', 'examples', 'h-name', 'toasts', 'btn-fmt', 'btn-share', 'btn-open', 'btn-compose', 'btn-mcp', 'btn-phone', 'btn-user', 'btn-feedback', 'user-lbl', 'drawer', 'drawer-title', 'drawer-body', 'drawer-close', 't-hint', 'btn-menu', 'tools'];
     this.el = {};
     for (const id of ids) this.el[id] = $(id);
     this.lights = [...this.el['h-phrase'].children];
@@ -136,6 +136,7 @@ export class App {
     el['btn-mcp'].addEventListener('click', () => this.panel('mcp'));
     el['btn-phone'].addEventListener('click', () => this.panel('phone'));
     el['btn-user'].addEventListener('click', () => this.panel('user'));
+    el['btn-feedback'].addEventListener('click', () => this.feedback());
     el['drawer-close'].addEventListener('click', () => this.closePanel());
     // narrow screens: the tools are in a menu (css shows the button); picking one closes it, as do Esc and a click elsewhere
     el['btn-menu'].addEventListener('click', () => this.setMenu(el['btn-menu'].getAttribute('aria-expanded') !== 'true'));
@@ -1096,6 +1097,18 @@ export class App {
       const m = await import('./panels.js');
       this.panels = this.panels || new m.Panels(this);
       this.panels.show(which);
+    } catch (e) {
+      this.showError(e);
+    }
+  }
+
+  /** The Feedback modal (feedback.js): a dialog over the page, opened from the menu. */
+  async feedback() {
+    try {
+      if (this.panels) this.panels.close();
+      if (this.el['btn-menu'].getAttribute('aria-expanded') === 'true') this.setMenu(false, false);
+      const m = await import('./feedback.js');
+      m.openFeedback(this, this.el['btn-feedback']);
     } catch (e) {
       this.showError(e);
     }

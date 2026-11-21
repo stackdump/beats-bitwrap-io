@@ -85,5 +85,9 @@ export function makeApi({ base = '', fetchFn = (...a) => fetch(...a) } = {}) {
     devices: () => req('GET', '/api/devices'),
     unpairDevice: rejecting((id) => req('DELETE', `/api/devices/${sidSeg(id)}`)),
     pushDevice: rejecting((id, body) => req('POST', `/api/devices/${sidSeg(id)}/push`, { json: body })),
+    // feedback to BeatScript (djrust-vevr-se docs/FEEDBACK.md): signed in only; the first submit carries the consent
+    feedbackList: () => req('GET', '/api/feedback'),
+    feedbackSubmit: (body) => req('POST', '/api/feedback', { json: body }),
+    feedbackConsent: () => req('POST', '/api/feedback/consent', { json: { version: 1 } }),
   };
 }

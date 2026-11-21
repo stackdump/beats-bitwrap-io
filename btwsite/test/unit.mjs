@@ -1512,3 +1512,39 @@ test('wrap-model: rows, cells, pieces and the hit test of a soft-wrapped line', 
   assert.equal(hit(L3, 50, 200), null);
   assert.deepEqual(hit(L3, 0, 55), { line: 1, vcol: 30 }, 'left of the hanging indent is the row start');
 });
+
+// ---- feedback (feedback-model.js) ----
+const fb = await J('feedback-model.js');
+
+test('feedback: only ticked attachments that have something are sent; CID and version are on by default', () => {
+  const avail = fb.available({ cid: 'z4EBG9j2Jd8NiGWk1tAmfMtgBnovr1cZU95BGGSMtDGQzhvUjnr', text: 'A: kick', report: { diagnostics: [{ severity: 'error', line: 1, col: 2, message: 'm', render: 'x' }] }, version: '2026.11', userAgent: 'UA\n1' });
+  assert.equal(avail.app_version, 'web 2026.11');
+  assert.equal(avail.device_model, 'UA 1');
+  assert.deepEqual(avail.diagnostics, [{ severity: 'error', line: 1, col: 2, message: 'm' }]);
+  const b = fb.buildSubmit({ kind: 'bug', text: ' hats\r\ndrop\u0007 ', ticks: fb.defaultTicks(), avail });
+  assert.deepEqual(Object.keys(b.attachments).sort(), ['app_version', 'program_cid']);
+  assert.equal(b.text, 'hats\ndrop');
+  assert.equal(b.consent_version, undefined);
+  const all = fb.buildSubmit({ kind: 'bug', text: 'x', ticks: { program_text: true, diagnostics: true, program_cid: true }, avail: { ...avail, program_cid: null }, acceptConsent: true });
+  assert.deepEqual(Object.keys(all.attachments).sort(), ['diagnostics', 'program_text']);
+  assert.equal(all.consent_version, 1);
+});
+
+test('feedback: the form says what is missing; consent must be ticked the first time', () => {
+  assert.match(fb.formProblem({ kind: 'bug', text: '  ' }), /Say what happened/);
+  assert.match(fb.formProblem({ kind: 'praise', text: 'x' }), /bug, request or other/);
+  assert.match(fb.formProblem({ kind: 'bug', text: 'x', needConsent: true, consented: false }), /agree/);
+  assert.equal(fb.formProblem({ kind: 'bug', text: 'x', needConsent: true, consented: true }), null);
+  assert.match(fb.formProblem({ kind: 'bug', text: 'x'.repeat(4001) }), /At most 4000/);
+  assert.match(fb.CONSENT_TEXT, /released CC0.*automated build tools.*we don't accept outside code/);
+});
+
+test('feedback: status words, and the canonical JSON a signature covers (keys sorted, as the server)', async () => {
+  assert.equal(fb.statusLabel({ status: 'shipped', shipped_in: '1.4.2' }), 'Shipped in 1.4.2');
+  assert.equal(fb.statusLabel({ status: 'new' }), 'Received');
+  assert.equal(fb.statusLabel({ status: 'triaged', status_label: 'from server' }), 'from server');
+  assert.equal(fb.canonicalJson({ b: 1, a: [{ d: 'x', c: null }] }), '{"a":[{"c":null,"d":"x"}],"b":1}');
+  const m = await fb.signingMessage('ed25519:aa', { kind: 'bug', text: 'x', attachments: {} });
+  // sha256('{"attachments":{},"kind":"bug","text":"x"}'), the same bytes the Rust side hashes
+  assert.equal(m, 'btw-feedback/1\naccount: ed25519:aa\nsha256: 49d3c6d5634bed183ac77f96b41c31f37d19b244b9979511ec658ee18f252adc');
+});
