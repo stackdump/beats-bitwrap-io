@@ -1920,6 +1920,8 @@ test('closure: the CIDs a program names are found in its code, each once, and a 
   assert.deepEqual(cidsIn(null), []);
   // not a CID: too short, or a longer word with one inside it
   assert.deepEqual(cidsIn('import zShort\nx_' + CID_A + '_y\n'), []);
+  // a borrowed section or part names a CID too: `<cid>.drop`, `<cid>.drop.bass`
+  assert.deepEqual(cidsIn(`section hook from ${CID_A}.drop\ndeck B: bass ${CID_B}.drop.bass inst=hoover | kick ${CID_A}\nlet riff = ${CID_C}.melody\n`), [CID_A, CID_B, CID_C]);
 });
 
 test('closure: a program is fetched once, kept by CID, told to the module, and what it draws on is fetched in turn', async () => {
