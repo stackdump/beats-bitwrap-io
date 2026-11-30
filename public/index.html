@@ -34,6 +34,18 @@
     <link rel="stylesheet" href="petri-note.css"/>
     <!-- QR code renderer — davidshimjs/qrcodejs, MIT; see vendor/NOTICE.md -->
     <script src="/vendor/qrcode.js"></script>
+    <!-- no-JS fallback: styles for the summary at the top of the body
+         (crawlers and script-less readers get text; with JS on none of this
+         applies). Hides the empty app shell and the dead mini-player. -->
+    <noscript><style>
+      petri-note, .pn-fab { display: none !important; }
+      .pn-noscript { max-width: 46rem; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.55; }
+      .pn-noscript h1 { margin: 0 0 12px; font-size: 22px; font-weight: 600; color: #e94560; }
+      .pn-noscript h2 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; color: #aaa; }
+      .pn-noscript ul { margin: 0; padding-left: 20px; }
+      .pn-noscript li { margin-bottom: 6px; }
+      .pn-noscript a { color: #67e8f9; }
+    </style></noscript>
 </head>
 <body>
     <script type="module" src="petri-note.js"></script>
@@ -54,6 +66,32 @@
         }
       }
     </script>
+
+    <!-- Crawlable summary for readers and bots that don't run scripts (the
+         studio below is built entirely by JS). Not rendered when JS is on. -->
+    <noscript>
+      <main class="pn-noscript">
+        <h1>beats.bitwrap.io — Petri-net beat sequencer</h1>
+        <p>beats.bitwrap.io is a browser beat sequencer whose arrangement is a Petri net: every note is a transition firing, and every rhythm is tokens circulating through places. Generate a track by genre (ambient, blues, bossa, country, dnb, dubstep, edm, funk, garage, house, jazz, lofi, metal, reggae, speedcore, synthwave, techno, trance or trap), perform macros live, and share a content-addressed render licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The same genre and seed give the same track every time, offline: the music comes from seeded PRNGs, Euclidean rhythms, music-theory rules and explicit Markov chains with hand-tuned weights. No accounts, no AI.</p>
+        <p>The studio itself needs JavaScript and Web Audio. Enable JavaScript to generate, play and share tracks.</p>
+        <h2>Around the site</h2>
+        <ul>
+          <li><a href="/compose.html">Compose</a> — multi-track composition view for arranging shared tracks on a timeline.</li>
+          <li><a href="/feed.html">Feed</a> — recently shared tracks, also as an <a href="/feed.rss">RSS feed</a>.</li>
+          <li><a href="/archive.html">Archive</a> — snapshot archive of the share store.</li>
+          <li><a href="/llms.txt">llms.txt</a> and the <a href="/llms-full.txt">full guide</a> — how the Petri nets make music, the share envelope and the arrangement DSL.</li>
+          <li><a href="/schema/beats-share">Share schema</a> — JSON-LD context and JSON Schema for the BeatsShare v1 envelope.</li>
+          <li><a href="https://github.com/stackdump/beats-bitwrap-io">Source on GitHub</a> — Go server and vanilla ES modules, no npm and no bundler.</li>
+        </ul>
+        <h2>Docs</h2>
+        <ul>
+          <li><a href="/docs/control-category.html">Control category</a> — category-theory index with beat at the root and generators, instruments, macros, control actions, arrange, perform and share as branches.</li>
+          <li><a href="/docs/macro-category.html">Macro category</a> — the live-performance macro catalog as a free monoidal category.</li>
+          <li><a href="/docs/beat-hub.html">Beat hub</a> — macros visualised as endomorphisms on a single object: Beat.</li>
+          <li><a href="/docs/audio-webm-anatomy.html">Anatomy of a .webm</a> — categorical decomposition of the .webm audio object.</li>
+        </ul>
+      </main>
+    </noscript>
 
     <petri-note id="app">
     </petri-note>
