@@ -1,0 +1,42 @@
+# Draft manifest for the console MCP server (stackdump-com/apps/btw-rust.yaml): btwserve, the Rust render route, as a
+# SHADOW next to the Go server (btw-bitwrap, 127.0.0.1:18097). NOT registered, NOT started: every pflow.dev step
+# needs Matt's approval. The order of steps, the nginx switch and the rollback are in btwsite/deploy/RENDER-CUTOVER.md.
+#
+# What it shares with the Go server, and what it does not:
+# - the programs store, READ ONLY (-programs ./data/programs -programs-readonly): a program that arrives in a
+#   `<cid>.<packed>` link is checked as Go checks it and held in memory, never written while Go owns the store;
+# - its OWN render cache (./data-rust/render) and access log (./data-rust/log): Go's start-up deletes every *.part in
+#   its render dir, which would kill a Rust render in flight;
+# - the session secret, only as the key of the access log's address hash (env BTW_SESSION_SECRET from its own env
+#   file, which holds nothing else: btwserve needs no Gemini key, no admin token).
+#
+# The binary is built off-host like btwd (it links private crates): in djrust-vevr-se,
+#   BTWD_PKG=btwserve scripts/build-btwd-linux.sh      -> dist/btwserve-linux-x86_64 (+ .sha256)
+# and copied to ~/Workspace/btw-bitwrap-io/btwsite/bin/btwserve. app_deploy does not apply (no repo builds it here).
+#
+# Sizing for pflow.dev (2 vCPU, 3.7 GB, ~1 GB free beside everything else): see docs/RENDER-BENCH.md in djrust-vevr-se
+# and the numbers in RENDER-CUTOVER.md. -render-workers 2 = the vCPUs; -render-concurrency caps the renders held in
+# memory (each ~60-110 MB while it runs); the shadow keeps it at 4.
+name: btw-rust
+title: 'btwserve: the beatscript.app render route in Rust (shadow of btw-bitwrap''s /api/render/; djrust engine in-process, Ogg Opus without ffmpeg)'
+repo: stackdump/djrust-vevr-se
+dir: btw-bitwrap-io
+host: pflow.dev
+port: 18098
+service: btw-rust
+cmd: ./btwsite/bin/btwserve -addr 127.0.0.1:18098 -data ./data-rust -programs ./data/programs -programs-readonly -examples btwsite/examples -public-url https://beatscript.app -render-workers 2 -render-concurrency 4 -render-ip-hour 30 -render-max-bars 2400 -render-max-seconds 3600 -render-cache-mb 1024
+# no vhost of its own: nginx reaches it through /etc/nginx/conf.d/btw-render-upstream.conf ($btw_render) on the
+# beatscript.app and btw.bitwrap.io vhosts. Do not app_expose / app_certify anything against this manifest.
+vhost: ''
+urls: []
+marking:
+  registered: 0
+  vhost: 0
+  cert: 0
+  live: 0
+audience: internal
+notes: 'Shadow until the flip in RENDER-CUTOVER.md. Env file ~/.env-services/btw-rust (0600): BTW_SESSION_SECRET only (the same value as btw-bitwrap''s, so both access logs hash an address alike). At the flip: drop -programs-readonly (btwserve then stores <cid>.<packed> programs as Go did), raise -render-concurrency to the measured ceiling, and leave Go running for rollback.'
+# The ~/services entry (the same two edits deploy.sh makes for btw-bitwrap; back up ~/services first):
+#   ["btw-rust"]="18098||$HOME/Workspace/btw-bitwrap-io"
+#   btw-rust)       CMD="<cmd above>" ;;
+# and add "btw-rust" to the start-order list after "btw-bitwrap". Never run ~/services with no arguments.

@@ -1,0 +1,34 @@
+# btwserve (the Rust render route) as a systemd unit: the alternative to a ~/services tmux window when the process
+# should be held to a memory and CPU ceiling by the kernel (~/services cannot). NOT installed. To use it on pflow.dev:
+#   sudo cp btwsite/deploy/btw-rust.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#   sudo systemctl start btw-rust       # shadow: nothing routes to it until the nginx switch
+# Rollback of the unit itself: sudo systemctl stop btw-rust (nginx must point at Go first: RENDER-CUTOVER.md).
+[Unit]
+Description=btwserve: beatscript.app /api/render/ in Rust (shadow of btw-bitwrap)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/Workspace/btw-bitwrap-io
+# BTW_SESSION_SECRET only (the access log's address-hash key); 0600
+EnvironmentFile=/home/ubuntu/.env-services/btw-rust
+ExecStart=/home/ubuntu/Workspace/btw-bitwrap-io/btwsite/bin/btwserve -addr 127.0.0.1:18098 -data ./data-rust -programs ./data/programs -programs-readonly -examples btwsite/examples -public-url https://beatscript.app -render-workers 2 -render-concurrency 4 -render-ip-hour 30 -render-max-bars 2400 -render-max-seconds 3600 -render-cache-mb 1024
+Restart=on-failure
+RestartSec=2
+# Renders are one process now (no btwd/ffmpeg children): the kernel holds the whole of it. A render is ~60-110 MB
+# while it runs; 4 at once plus the cache's page cache fit well under this. Past it the kernel reclaims, then kills
+# this process (not the Go server, not nginx).
+MemoryHigh=700M
+MemoryMax=900M
+# Below the Go server and nginx when the 2 vCPUs are contended (the render threads also renice themselves to 10).
+CPUWeight=50
+# The Go server owns the programs store until the flip.
+ReadOnlyPaths=/home/ubuntu/Workspace/btw-bitwrap-io/data/programs
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
