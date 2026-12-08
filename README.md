@@ -1,10 +1,14 @@
-[![beats.bitwrap.io](docs/banner.png)](https://beats.bitwrap.io)
+> **BeatScript ([beatscript.app](https://beatscript.app)) is the successor to this project.**
+> It writes whole music tracks as text in a small, deterministic language, on the
+> [djrust](https://github.com/stackdump/djrust) engine.
+
+![beats.bitwrap.io](docs/banner.png)
 
 # beats-btw
 
 A deterministic beat generator powered by Petri nets. No AI, no LLMs, no neural networks — just math, music theory, and token flow.
 
-**Live at [beats.bitwrap.io](https://beats.bitwrap.io)**
+The original site is still served at [beats.bitwrap.io](https://beats.bitwrap.io); new work happens in BeatScript.
 
 ## How It Works
 
