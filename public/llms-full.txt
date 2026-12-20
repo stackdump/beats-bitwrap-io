@@ -185,9 +185,10 @@ content-addressed file host, at `https://cdn.stackdump.com/ipfs/<CID>/`.
 Each entry has an `index.md` landing page with frontmatter (`source:
 beats-bitwrap-io`, `schema: BeatsShare/v1` or `BeatsRemix/v1`, genre, seed,
 tempo, tags), the audio artifact, and the envelope. CIDs there are immutable
-and survive independently of this app. Discover them via
-`https://cdn.stackdump.com/api/search?source=beats-bitwrap-io` and
-`https://cdn.stackdump.com/api/facets`.
+and survive independently of this app. Each `/ipfs/<CID>/` URL is public;
+the CDN's browse page and its search, feed and facets APIs require the
+owner's login, so discover tracks from this site's own feed
+(https://beats.bitwrap.io/feed.rss) rather than the CDN index.
 
 ## Related
 

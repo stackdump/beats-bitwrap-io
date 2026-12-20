@@ -57,7 +57,8 @@ trance, trap.
 
 - [cdn.stackdump.com](https://cdn.stackdump.com): content-addressed host
   where rendered tracks are published at `/ipfs/<CID>/` — immutable, survives
-  independently of this app; filter `/api/search?source=beats-bitwrap-io`
+  independently of this app (its search and feed APIs need login; use
+  this site's `/feed.rss` to discover tracks)
 - [bitwrap.io](https://bitwrap.io): the music-apps site — beats, dj, djrust
   and the music-genre ontology ([llms.txt](https://bitwrap.io/llms.txt))
 - [pflow.xyz](https://pflow.xyz): visual Petri net editor and the shared
